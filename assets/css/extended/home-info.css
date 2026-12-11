@@ -1,0 +1,4 @@
+.first-entry.home-info {
+    min-height: 0;
+    margin: calc(var(--gap) / 2) 0 var(--gap);
+}
