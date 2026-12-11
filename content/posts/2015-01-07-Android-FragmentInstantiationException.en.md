@@ -9,7 +9,7 @@ ShowToc: true
 TocOpen: false
 ---
 
-```
+```text
 android.support.v4.app.Fragment$InstantiationException: Unable to instantiate fragment
 make sure class name exists, is public, and has an empty constructor that is public
 ```
@@ -50,7 +50,7 @@ public static PageFragment newInstance(int currentResId) {
 }
 ```
 
-**Key rule**: always use `setArguments(Bundle)` for Fragment initialization parameters — never custom constructors. The system automatically restores the Arguments bundle when recreating the Fragment.
+**Key rule**: always use `setArguments(Bundle)` for Fragment initialization parameters — never custom constructors. The system automatically restores the arguments bundle when recreating the Fragment.
 
 ## Why Explicitly Declare an Empty Constructor
 

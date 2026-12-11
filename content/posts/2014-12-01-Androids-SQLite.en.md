@@ -1,5 +1,5 @@
 ---
-title: "Android's SQLite"
+title: "SQLite on Android"
 date: 2014-12-01 22:11:22
 slug: "Androids-SQLite"
 author: "haoxiqiang"
@@ -62,7 +62,7 @@ Best practices:
 
 ## File Location and Security
 
-Database files are private to your app, stored at `/data/data/(packageName)/database/`. However:
+Database files are private to your app, stored at `/data/data/<package-name>/databases/`. However:
 
 - The database file is **not encrypted** — anyone with root access can read it
 - To export the database on a non-rooted device, copy it to a public location from your app

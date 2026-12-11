@@ -1,5 +1,5 @@
 ---
-title: "Android 使用 Wireless 调试"
+title: "Android 无线调试"
 date: 2014-12-05 11:35:07
 slug: "Android使用Wireless调试"
 author: "haoxiqiang"
@@ -9,7 +9,7 @@ ShowToc: true
 TocOpen: false
 ---
 
-自从换了 Nexus 设备，就不太想用 USB 连电脑了。Android 支持通过 WiFi 进行 ADB 调试，完全可以摆脱数据线的束缚。
+自从换了 Nexus 设备，就不太想用 USB 连电脑了。Android 支持通过 Wi-Fi 进行 ADB 调试，完全可以摆脱数据线的束缚。
 
 <!--more-->
 
@@ -90,4 +90,4 @@ $ adb connect IP地址:连接端口
 - [Run apps on a hardware device | Android Developers](https://developer.android.com/studio/run/device.html)
 - [Android Debug Bridge (adb) | Android Developers](https://developer.android.com/tools/adb)
 - [ADB over Wi-Fi and Ethernet | ChromeOS Developers](https://chromeos.dev/en/android-environment/adb-over-wifi-and-ethernet)
-- [ADB Wifi Architecture | AOSP](https://android.googlesource.com/platform/packages/modules/adb/+/main/docs/dev/adb_wifi.md)
+- [ADB Wi-Fi Architecture | AOSP](https://android.googlesource.com/platform/packages/modules/adb/+/main/docs/dev/adb_wifi.md)

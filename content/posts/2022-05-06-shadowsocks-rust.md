@@ -1,5 +1,5 @@
 ---
-title: "ShadowSocks Rust 的配置与优化"
+title: "Shadowsocks Rust 的配置与优化"
 date: 2022-05-06 16:10:22
 slug: "shadowsocks-rust"
 author: "haoxiqiang"
@@ -9,7 +9,7 @@ ShowToc: true
 TocOpen: false
 ---
 
-五一期间重新整理了家里的网络，目标是看 4K 流媒体不卡顿。既然服务器要重新配置，干脆将旧方案迁移到新的 shadowsocks-rust 上。
+五一期间重新整理了家里的网络，目标是看 4K 流媒体不卡顿。既然服务器要重新配置，干脆将旧方案迁移到新的 `shadowsocks-rust` 实现。
 
 ## 系统更新
 
@@ -17,7 +17,7 @@ TocOpen: false
 sudo apt update && sudo apt upgrade
 ```
 
-## 安装并配置 SS
+## 安装并配置 Shadowsocks {#安装并配置-ss}
 
 ### 方案一：通过 Cargo 编译安装
 
@@ -119,7 +119,7 @@ sysctl -p
 
 > BBR 需要与 `fq`（Fair Queue）qdisc 配合使用才能发挥最佳效果。
 
-## 启动 SS
+## 启动 Shadowsocks {#启动-ss}
 
 ```bash
 sysctl --system

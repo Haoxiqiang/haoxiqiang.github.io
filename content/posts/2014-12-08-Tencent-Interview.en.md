@@ -12,6 +12,7 @@ TocOpen: false
 I came across [stormzhang's Tencent interview questions](http://stormzhang.com/android/other/2014/05/03/tencent-interview/) and decided to work through them, documenting my answers and thought process.
 
 Topics covered:
+
 - Android fundamentals (processes, Activities, Handler)
 - Screen density and resource qualifiers
 - Thread synchronization in Java
@@ -20,20 +21,21 @@ Topics covered:
 <!--more-->
 
 > Interview questions:
+>
 > 1. How to draw a stamp pattern
 > 2. How to implement text stroke and shadow effects
 > 3. Can different Activities of the same app run in separate processes? If so, give an example.
 > 4. What thread synchronization mechanisms exist in Java? Give examples.
 > 5. Explain Handler, Looper, and HandlerThread.
 > 6. What do dp, dip, dpi, px, sp mean? How are they converted? What do layout-sw600dp and layout-h600dp mean?
-> 7. List Activity launch modes with your understanding and use cases.
+> 7. List the activity launch modes and describe when to use each one.
 > 8. How to design a resumable file download system.
-> 9. XML layout: how to center two TextViews horizontally in a RelativeLayout.
+> 9. XML layout: how to center two `TextView` elements horizontally in a `RelativeLayout`.
 > 10. Design a system that fetches data and images from the network and loads them into a list — draw the client architecture and analyze.
 
 ---
 
-### 3. Can different Activities of the same app run in separate processes?
+## 3. Can different Activities of the same app run in separate processes?
 
 Yes. Normally all Activities in an application run in the same process. However, setting the `android:process` attribute on an Activity forces it to run in its own process.
 
@@ -59,7 +61,7 @@ Two Activities from the same app can run in different processes yet belong to th
 
 ---
 
-### 6. dp, dip, dpi, px, sp — Definitions and Conversion
+## 6. dp, dip, dpi, px, sp — Definitions and Conversion
 
 | Unit | Meaning | Description |
 |------|---------|-------------|
@@ -67,7 +69,7 @@ Two Activities from the same app can run in different processes yet belong to th
 | in | Inch | Physical measurement |
 | mm | Millimeter | Physical measurement |
 | pt | Point | 1/72 inch |
-| dp / dip | Density-independent pixel | At 160dpi, 1dp = 1px |
+| dp / dip | Density-independent pixel | At 160 dpi, 1 dp = 1 px |
 | sp | Scale-independent pixel | Like dp, but respects user font size preference |
 
 Conversion between dp and px:
@@ -88,11 +90,11 @@ public static int px2dip(Context context, float pxValue) {
 
 Recommendation: use sp for text, dp for everything else.
 
-#### Resource Directory Qualifiers
+### Resource Directory Qualifiers
 
-- **sw<N>dp** (e.g., `layout-sw600dp`): smallest width — the smaller of width/height. Does not change when the device orientation changes.
-- **w<N>dp** (e.g., `layout-w600dp`): current screen width — changes with orientation.
-- **h<N>dp** (e.g., `layout-h600dp`): current screen height — changes with orientation. The official docs recommend avoiding this qualifier, since scrollable content makes height less predictable than width.
+- `sw<N>dp` (e.g., `layout-sw600dp`): smallest width — the smaller of width/height. Does not change when the device orientation changes.
+- `w<N>dp` (e.g., `layout-w600dp`): current screen width — changes with orientation.
+- `h<N>dp` (e.g., `layout-h600dp`): current screen height — changes with orientation. The official docs recommend avoiding this qualifier, since scrollable content makes height less predictable than width.
 
 ---
 

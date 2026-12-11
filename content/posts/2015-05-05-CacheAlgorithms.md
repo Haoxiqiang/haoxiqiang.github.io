@@ -38,7 +38,7 @@ LRU 是最常用的缓存淘汰策略：当缓存满且需要插入新项时，�
 ### 实现要点
 
 - **查询**：将访问的 key 移动到链表头部
-- **插入**：如果 key 不存在且空间不足，从尾部移除最近最少使用的项，重复直到空间满足
+- **插入**：如果 key 不存在且空间不足，从尾部移除最久未使用的项，直至腾出足够空间
 
 ### 常见实现方式
 
@@ -55,7 +55,7 @@ LRU 是最常用的缓存淘汰策略：当缓存满且需要插入新项时，�
 
 - [Wikipedia: Cache Replacement Policies - LRU](https://en.wikipedia.org/wiki/Cache_replacement_policies#Least_recently_used_(LRU))
 - [懒惰的肥兔 - LRU缓存实现(Java)](http://www.cnblogs.com/lzrabbit/p/3734850.html)
-- [PDF: LRU缓存实现(Java)](/source/pdf/LRU缓存实现-Java-.pdf)
+- [PDF：LRU 缓存实现（Java）](/source/pdf/LRU缓存实现-Java-.pdf)
 
 ## ARC (Adaptive Replacement Cache)
 
@@ -66,7 +66,7 @@ ARC 由 IBM 研究院提出，**自适应**地在 LRU（近期性）和 LFU（�
 
 ## LIRS (Low Inter-reference Recency Set)
 
-LIRS 区分"热"数据和"冷"数据，用重用间隔（inter-reference recency）而非简单的时间顺序来做淘汰决策，在数据库和存储系统中应用广泛。
+LIRS 区分“热”数据和“冷”数据，用重用间隔（inter-reference recency）而非简单的时间顺序来做淘汰决策，在数据库和存储系统中应用广泛。
 
 - [Wikipedia: LIRS](https://en.wikipedia.org/wiki/LIRS)
 - [原始论文: LIRS: An Efficient Low Inter-reference Recency Set](https://www.cs.utah.edu/~dongyoon/fall2020-cs6960/papers/lirs.pdf)

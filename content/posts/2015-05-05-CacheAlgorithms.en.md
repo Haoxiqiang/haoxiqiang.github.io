@@ -43,7 +43,7 @@ LRU is the most widely used cache eviction strategy: when the cache is full and 
 ### Common Implementations
 
 - **LinkedHashMap**: Java's `LinkedHashMap` with `accessOrder=true` provides a ready-made LRU cache
-- **Linked List + HashMap**: Doubly-linked list + hash map for O(1) read/write
+- **Linked List + HashMap**: Doubly linked list + hash map for O(1) read/write
 - **LruCache**: Android's `LruCache<K, V>` class
 
 ### Trade-offs
@@ -65,7 +65,7 @@ Proposed by IBM Research, ARC **adaptively** balances between recency (LRU) and 
 
 ## LIRS (Low Inter-reference Recency Set)
 
-LIRS distinguishes between "hot" and "cold" data using reuse distance rather than simple access time for eviction decisions, widely used in databases and storage systems.
+LIRS distinguishes between "hot" and "cold" data using reuse distance for eviction decisions. It is widely used in databases and storage systems.
 
 - [Wikipedia: LIRS](https://en.wikipedia.org/wiki/LIRS)
 - [Original Paper: LIRS - An Efficient Low Inter-reference Recency Set](https://www.cs.utah.edu/~dongyoon/fall2020-cs6960/papers/lirs.pdf)

@@ -9,13 +9,13 @@ ShowToc: true
 TocOpen: false
 ---
 
-最近排查一个 BUG 时遇到一个奇怪的问题：`android.database.sqlite.SQLiteFullException: database or disk is full (code 13)`。查阅了很多资料也没能完全弄清楚根因，这里把整理的资料分享出来，希望遇到类似问题的朋友共同探讨。
+最近排查一个 Bug 时遇到一个奇怪的问题：`android.database.sqlite.SQLiteFullException: database or disk is full (code 13)`。查阅了很多资料也没能完全弄清楚根因，这里把整理的资料分享出来，希望遇到类似问题的朋友共同探讨。
 
-![limitsinsqlite01](/images/limitsinsqlite01.png)
+![SQLiteFullException 日志](/images/limitsinsqlite01.png)
 
 <!--more-->
 
-最开始怀疑是磁盘空间满了，但从上图信息来看应该不是。然后猜测是 SQLite 存在大小限制。Stack Overflow 上有一个经典的讨论：[maximum-number-of-rows-in-a-sqlite-table](http://stackoverflow.com/questions/1546947/maximum-number-of-rows-in-a-sqlite-table)：
+最开始怀疑是磁盘空间满了，但根据上图判断，磁盘应该还有空间。然后猜测是 SQLite 存在大小限制。Stack Overflow 上有一个经典的讨论：[maximum-number-of-rows-in-a-sqlite-table](http://stackoverflow.com/questions/1546947/maximum-number-of-rows-in-a-sqlite-table)：
 
 > In July 2011 the sqlite3 limits page was updated to define the practical limits...The theoretical maximum number of rows in a table is 2^64 (about 1.8e+19). This limit is unreachable since the maximum database size of 14 terabytes will be reached first. A 14 terabytes database can hold no more than approximately 1e+13 rows...So with a max database size of 14 terabytes you'd be lucky to get ~1 Trillion rows since if you actually had a useful table with data in it the number of rows would be constrained by the size of the data.
 
@@ -63,7 +63,7 @@ TocOpen: false
 理论上限为 2^64（约 1.8e+19），实际上在此之前会先达到文件大小上限。
 
 ### 数据库最大体积
-每个数据库由一个或多个"页"组成。页大小可以是 512 到 65536 字节之间（2 的幂）。数据库文件最大为 2147483646 页。在最大页大小 65536 字节下，最大数据库体积约 140 TB（或 128 TiB）。**注**：自 SQLite 3.45.0 起，页数上限提升至 2^32 - 2，对应最大体积约 281 TB。
+每个数据库由一个或多个“页”组成。页大小可以是 512 到 65536 字节之间（2 的幂）。数据库文件最大为 2147483646 页。在最大页大小 65536 字节下，最大数据库体积约 140 TB（或 128 TiB）。**注**：自 SQLite 3.45.0 起，页数上限提升至 2^32 - 2，对应最大体积约 281 TB。
 
 ## 排查方向
 
@@ -71,7 +71,7 @@ TocOpen: false
 
 ### 数据库体积与 VACUUM
 
-如果你删除了大量数据但数据库文件大小没有减小——这不是 BUG。SQLite 将被释放的空间放入内部的"空闲列表"（free-list），下一次插入数据时优先复用，但不会返还给操作系统。
+如果你删除了大量数据但数据库文件大小没有减小——这不是 Bug。SQLite 将被释放的空间放入内部的空闲页列表（freelist），下一次插入数据时优先复用，但不会返还给操作系统。
 
 如果希望缩小数据库文件，可以执行 VACUUM 命令：
 

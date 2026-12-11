@@ -1,5 +1,5 @@
 ---
-title: "Build AOSP for Pixel 3 XL"
+title: "为 Pixel 3 XL 构建 AOSP"
 date: 2022-08-15 20:53:06
 slug: "aosp-build-for-pixel3"
 author: "haoxiqiang"
@@ -9,11 +9,11 @@ ShowToc: true
 TocOpen: false
 ---
 
-AOSP 的构建流程已经比较清晰，大致分为：同步代码、添加对应设备的驱动和内核、构建目标镜像。之前尝试构建 AOSP 来排查一些问题，但 Pixel 3 XL 的官方适配只到 Android 12。最近在 Chromium 开发中需要测试 WebView，因此使用 LineageOS 21 的适配来方便构建。
+构建 AOSP 大致分为三步：同步代码、添加目标设备的驱动和内核，以及构建镜像。之前尝试构建 AOSP 来排查一些问题，但 Pixel 3 XL 的官方适配只到 Android 12。最近在 Chromium 开发中需要测试 WebView，因此使用 LineageOS 21 的适配来方便构建。
 
 ## 前提条件
 
-默认已安装 AOSP 构建环境：
+以下步骤假定已配置好 AOSP 构建环境：
 
 - [AOSP 环境准备](https://source.android.com/docs/setup)
 - [Codenames, Tags, and Build Numbers](https://source.android.com/docs/setup/reference/build-numbers#source-code-tags-and-builds)
@@ -29,8 +29,8 @@ repo sync -c -j8
 
 ## 获取驱动
 
-1. 在 [Codenames, Tags, and Build Numbers](https://source.android.com/docs/setup/reference/build-numbers#source-code-tags-and-builds) 页面搜索 Pixel 3 XL（代号 `crosshatch`），获取最新 Build ID，示例：`SP1A.210812.016.C2`
-2. 在 [Google Drivers](https://developers.google.com/android/drivers) 页面下载对应 Build ID 的驱动
+1. 在 [Codenames, Tags, and Build Numbers](https://source.android.com/docs/setup/reference/build-numbers#source-code-tags-and-builds) 页面搜索 Pixel 3 XL（代号 `crosshatch`），查找对应的 Build ID，例如 `SP1A.210812.016.C2`。
+2. 在 [Google Drivers](https://developers.google.com/android/drivers) 页面下载对应 Build ID 的驱动。
 
 ```bash
 mkdir vendor_backup && cd vendor_backup

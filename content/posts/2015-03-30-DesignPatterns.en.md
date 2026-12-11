@@ -11,11 +11,11 @@ TocOpen: false
 
 Design Patterns are reusable solutions to common problems in object-oriented design. The 23 classic patterns were systematized by the Gang of Four (GoF: Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides) in their 1994 book *Design Patterns: Elements of Reusable Object-Oriented Software*.
 
-This article is compiled from a blog post by [smallnest](https://github.com/smallnest) and a StackOverflow discussion on GoF design pattern implementations in the Java API.
+This article is compiled from a blog post by [smallnest](https://github.com/smallnest) and a Stack Overflow discussion on GoF design pattern implementations in the Java API.
 
-![javagofdesignpatterns](/images/javagofdesignpatterns.png)
+![Overview of the GoF design patterns in Java](/images/javagofdesignpatterns.png)
 
-[View PDF Overview](../source/pdf/design-pattern-scard.pdf)
+[View PDF Overview](/source/pdf/design-pattern-scard.pdf)
 
 <!--more-->
 
@@ -91,8 +91,8 @@ Structural patterns focus on how classes and objects are composed to form larger
 **Java API Examples**:
 
 - `java.util.Arrays#asList()`
-- `java.io.InputStreamReader(InputStream)` (returns a Reader)
-- `java.io.OutputStreamWriter(OutputStream)` (returns a Writer)
+- `java.io.InputStreamReader(InputStream)` (returns a `Reader`)
+- `java.io.OutputStreamWriter(OutputStream)` (returns a `Writer`)
 - `javax.xml.bind.annotation.adapters.XmlAdapter#marshal()` and `#unmarshal()`
 
 ### Bridge
@@ -128,7 +128,7 @@ JDBC, JNDI, JCE are the classic examples. No direct JDK class comes to mind. `ja
 
 **Java API Examples**:
 
-- `javax.faces.context.FacesContext` — internally uses LifeCycle, ViewHandler, NavigationHandler, etc.
+- `javax.faces.context.FacesContext` — internally uses `Lifecycle`, `ViewHandler`, and `NavigationHandler`, among others
 - `javax.faces.context.ExternalContext` — internally uses ServletContext, HttpSession, HttpServletRequest, etc.
 
 ### Flyweight

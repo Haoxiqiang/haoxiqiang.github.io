@@ -4,6 +4,8 @@ Personal tech blog built with [Hugo](https://gohugo.io/) + [PaperMod](https://gi
 
 ## Quick Start
 
+GitHub Actions builds the site with Hugo 0.172.0. The PaperMod version is pinned by the Git submodule.
+
 ```bash
 # Install Hugo (macOS)
 brew install hugo

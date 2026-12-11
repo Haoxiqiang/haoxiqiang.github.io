@@ -11,9 +11,9 @@ TocOpen: false
 
 While using Google Messenger, I noticed it has a "set as default SMS app" feature. Here's how it works.
 
-Starting from Android 4.4 KitKat, Google introduced the default SMS app mechanism. The official reasoning:
+Starting with Android 4.4 KitKat, Google introduced the default SMS app mechanism. The official reasoning:
 
-> Some of you have built SMS apps using hidden APIs — a practice we discourage because hidden APIs may be changed or removed and new devices are not tested against them for compatibility. So, to provide you with a fully supported set of APIs for building SMS apps.
+> Some of you have built SMS apps using hidden APIs — a practice we discourage because hidden APIs may be changed or removed and new devices are not tested against them for compatibility.
 
 In short, if you build well and have enough users, Google takes notice and provides official support.
 
@@ -81,7 +81,7 @@ unregister.setOnClickListener(new View.OnClickListener() {
 2. When the user clicks "register", set the current app as default
 3. When the user clicks "unregister", restore the previously saved default app
 
-**Note for Android Q (10) and above**: Google introduced the `RoleManager` API. Use `RoleManager.createRequestRoleIntent(RoleManager.ROLE_SMS)` instead of `ACTION_CHANGE_DEFAULT` for newer versions. The above implementation still works across most Android versions.
+**Note for Android 10 and later**: Google introduced the `RoleManager` API. Use `RoleManager.createRequestRoleIntent(RoleManager.ROLE_SMS)` instead of `ACTION_CHANGE_DEFAULT` for newer versions. The above implementation still works across most Android versions.
 
 ## References
 

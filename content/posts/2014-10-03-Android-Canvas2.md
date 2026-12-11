@@ -19,14 +19,14 @@ Canvas 支持多种裁剪区域的组合操作，通过 `Region.Op` 枚举指定
 
 | 枚举值 | 说明 |
 |--------|------|
-| `DIFFERENCE`(0) | 最终区域为 region1 与 region2 不同的区域 |
-| `INTERSECT`(1) | 最终区域为 region1 与 region2 相交的区域 |
-| `UNION`(2) | 最终区域为 region1 与 region2 组合的区域 |
-| `XOR`(3) | 最终区域为 region1 与 region2 相交之外的区域 |
-| `REVERSE_DIFFERENCE`(4) | 最终区域为 region2 与 region1 不同的区域 |
-| `REPLACE`(5) | 最终区域为 region2 的区域 |
+| `DIFFERENCE` (0) | 最终区域为 `region1` 中位于 `region2` 之外的部分 |
+| `INTERSECT` (1) | 最终区域为 region1 与 region2 相交的区域 |
+| `UNION` (2) | 最终区域为 region1 与 region2 组合的区域 |
+| `XOR` (3) | 最终区域为 `region1` 和 `region2` 中不相交的部分 |
+| `REVERSE_DIFFERENCE` (4) | 最终区域为 `region2` 中位于 `region1` 之外的部分 |
+| `REPLACE` (5) | 最终区域为 `region2` |
 
-![Canvas05](/images/android_canvas05.png)
+![Canvas 裁剪模式示意](/images/android_canvas05.png)
 
 ## 完整示例
 
@@ -104,6 +104,6 @@ protected void onDraw(Canvas canvas) {
 
 ## 参考
 
-- [roamer' blog - Canvas Clip](http://blog.csdn.net/lonelyroamer/article/details/8349601)
+- [roamer's blog - Canvas Clip](http://blog.csdn.net/lonelyroamer/article/details/8349601)
 - [源码 Blog02](https://github.com/Haoxiqiang/BlogCode/tree/master/Blog02)
 - [Canvas - Android Developers](https://developer.android.com/reference/android/graphics/Canvas)

@@ -33,7 +33,7 @@ public class SimpleView extends View {
 }
 ```
 
-如果不需要 XML 配置属性，`AttributeSet` 构造方法可以不写——但这样一来此 View 也不能在 XML 中使用。
+如果不需要 XML 配置属性，`AttributeSet` 参数的构造方法可以不写——但这样一来此 View 也不能在 XML 中使用。
 
 ## 自定义属性
 
@@ -59,7 +59,7 @@ public class SimpleView extends View {
     xmlns:hxq="http://schemas.android.com/apk/res/blog.haoxiqiang"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="blog.haoxiqiang.MainActivity" >
+    tools:context="blog.haoxiqiang.MainActivity">
 
     <blog.haoxiqiang.SimpleView
         android:layout_width="wrap_content"
@@ -71,7 +71,7 @@ public class SimpleView extends View {
 </RelativeLayout>
 ```
 
-命名空间写法：`http://schemas.android.com/apk/res/[your package name]` 或 `http://schemas.android.com/apk/res/auto`。
+命名空间写法：`http://schemas.android.com/apk/res/[your package name]` 或 `http://schemas.android.com/apk/res-auto`。
 
 ## 完整示例：带圆和文字的 View
 

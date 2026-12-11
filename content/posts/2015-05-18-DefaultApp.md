@@ -13,7 +13,7 @@ TocOpen: false
 
 Android 4.4 KitKat 开始，Google 推出了默认短信应用的机制。官方对此的解释是：
 
-> Some of you have built SMS apps using hidden APIs — a practice we discourage because hidden APIs may be changed or removed and new devices are not tested against them for compatibility. So, to provide you with a fully supported set of APIs for building SMS apps.
+> Some of you have built SMS apps using hidden APIs — a practice we discourage because hidden APIs may be changed or removed and new devices are not tested against them for compatibility.
 
 简而言之，做得足够好、用户量足够大，Google 就会重视并官方支持。
 
@@ -80,10 +80,11 @@ unregister.setOnClickListener(new View.OnClickListener() {
 代码的核心思路：
 
 1. 启动时保存当前默认短信应用的包名到 SharedPreferences
-2. 用户点击"注册"时，将自己设为默认
-3. 用户点击"取消注册"时，从 SharedPreferences 读取之前的默认应用并恢复
+2. 用户点击“注册”时，将自己设为默认
+3. 用户点击“取消注册”时，从 SharedPreferences 读取之前的默认应用并恢复
 
-**关于 Android Q (10) 的变更**：
+**关于 Android 10 的变更**
+
 从 Android 10 开始，Google 引入了 `RoleManager` API，推荐使用 `RoleManager.createRequestRoleIntent(RoleManager.ROLE_SMS)` 替代旧的 `ACTION_CHANGE_DEFAULT` 方式。但上述实现仍兼容大多数版本。
 
 ## 参考资料

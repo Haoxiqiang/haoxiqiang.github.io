@@ -1,5 +1,5 @@
 ---
-title: "CSS Box Shadows Techniques"
+title: "CSS Box-Shadow Techniques"
 date: 2014-12-26 23:35:07
 slug: "CSS-Box-Shadows"
 author: "haoxiqiang"
@@ -18,13 +18,20 @@ The `box-shadow` property in CSS3 is highly versatile. When used creatively, it 
 By adjusting offsets and spread radius, shadows can be limited to a specific direction.
 
 <style>
-.block-level {
+.box-shadow-demo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+.box-shadow-demo .block-level {
     width: 8em;
     height: 8em;
     color: #fff;
-    margin: 0.5em 1em;
+    display: grid;
+    place-items: center;
+    padding: 0.5em;
     text-align: center;
-    padding: 2em;
     text-shadow: 0 -1px 1px rgba(0,0,0,0.5);
 }
 .drop-shadow {
@@ -44,11 +51,11 @@ By adjusting offsets and spread radius, shadows can be limited to a specific dir
 }
 </style>
 
-<div class="pure-g" >
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level drop-shadow top">Top</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level drop-shadow right">Right</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level drop-shadow bottom">Bottom</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level drop-shadow left">Left</div></div>
+<div class="box-shadow-demo">
+    <div class="block-level drop-shadow top">Top</div>
+    <div class="block-level drop-shadow right">Right</div>
+    <div class="block-level drop-shadow bottom">Bottom</div>
+    <div class="block-level drop-shadow left">Left</div>
 </div>
 
 ```css
@@ -70,7 +77,7 @@ Key point: a negative `spread-radius` (fourth parameter) cancels shadow diffusio
 
 ## Emphasis Effects
 
-Zero-offset shadows with large spread radius simulate glow or border effects.
+Zero-offset shadows with a large spread radius simulate glow or border effects.
 
 <style>
 div[class*="emphasize-"] {
@@ -90,11 +97,11 @@ div[class*="emphasize-"] {
 }
 </style>
 
-<div class="pure-g" >
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level emphasize-dark">Dark</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level emphasize-light">Light</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level emphasize-inset">Inset</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level emphasize-border">Border</div></div>
+<div class="box-shadow-demo">
+    <div class="block-level emphasize-dark">Dark</div>
+    <div class="block-level emphasize-light">Light</div>
+    <div class="block-level emphasize-inset">Inset</div>
+    <div class="block-level emphasize-border">Border</div>
 </div>
 
 ```css
@@ -113,8 +120,8 @@ div[class*="emphasize-"] {
 ```
 
 - **Dark/Light**: blur radius + spread radius create a glow effect
-- **Inset**: the `inset` keyword creates inner shadow, simulating a concave look
-- **Border**: when `spread-radius` is 7px with no blur, `inset` shadow appears as an inner border
+- **Inset**: the `inset` keyword creates an inner shadow, simulating a concave look
+- **Border**: when `spread-radius` is `7px` with no blur, the `inset` shadow appears as an inner border
 
 ## Gradient Overlays
 
@@ -135,21 +142,21 @@ div[class*="gradient"] {
 }
 .gradient-light-radial {
     background-image: radial-gradient(
-        center 0, circle farthest-corner,
+        circle farthest-corner at center top,
         rgba(255,255,255,0.4), rgba(255,255,255,0));
 }
 .gradient-dark-radial {
     background-image: radial-gradient(
-        center 0, circle farthest-corner,
+        circle farthest-corner at center top,
         rgba(0,0,0,0.15), rgba(0,0,0,0));
 }
 </style>
 
-<div class="pure-g" >
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level gradient-light-linear">Light Linear</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level gradient-dark-linear">Dark Linear</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level gradient-light-radial">Light Radial</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level gradient-dark-radial">Dark Radial</div></div>
+<div class="box-shadow-demo">
+    <div class="block-level gradient-light-linear">Light Linear</div>
+    <div class="block-level gradient-dark-linear">Dark Linear</div>
+    <div class="block-level gradient-light-radial">Light Radial</div>
+    <div class="block-level gradient-dark-radial">Dark Radial</div>
 </div>
 
 ```css
@@ -163,12 +170,12 @@ div[class*="gradient"] {
 }
 .gradient-light-radial {
     background-image: radial-gradient(
-        center 0, circle farthest-corner,
+        circle farthest-corner at center top,
         rgba(255,255,255,0.4), rgba(255,255,255,0));
 }
 .gradient-dark-radial {
     background-image: radial-gradient(
-        center 0, circle farthest-corner,
+        circle farthest-corner at center top,
         rgba(0,0,0,0.15), rgba(0,0,0,0));
 }
 ```
@@ -193,15 +200,15 @@ div[class*="rounded"] {
     border-radius: 50%;
 }
 .barrel-rounded {
-    border-radius: 20px/60px;
+    border-radius: 20px / 60px;
 }
 </style>
 
-<div class="pure-g" >
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level light-rounded">Light</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level heavy-rounded">Heavy</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level full-rounded">Full</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level barrel-rounded">Barrel</div></div>
+<div class="box-shadow-demo">
+    <div class="block-level light-rounded">Light</div>
+    <div class="block-level heavy-rounded">Heavy</div>
+    <div class="block-level full-rounded">Full</div>
+    <div class="block-level barrel-rounded">Barrel</div>
 </div>
 
 ```css
@@ -215,7 +222,7 @@ div[class*="rounded"] {
     border-radius: 50%;
 }
 .barrel-rounded {
-    border-radius: 20px/60px;
+    border-radius: 20px / 60px;
 }
 ```
 
@@ -244,9 +251,9 @@ div[class*="embossed"] {
 }
 </style>
 
-<div class="pure-g" >
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level embossed-light">Light</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level embossed-heavy">Heavy</div></div>
+<div class="box-shadow-demo">
+    <div class="block-level embossed-light">Light</div>
+    <div class="block-level embossed-heavy">Heavy</div>
 </div>
 
 ```css
@@ -263,7 +270,7 @@ div[class*="embossed"] {
 }
 ```
 
-How it works: an `inset` highlight on the top edge combined with an `inset` darken on the bottom edge, plus a subtle drop shadow, creates the illusion of raised or indented surfaces.
+How it works: an `inset` highlight on the top edge combined with an `inset` shadow on the bottom edge, plus a subtle drop shadow, creates the illusion of raised or indented surfaces.
 
 ## References
 

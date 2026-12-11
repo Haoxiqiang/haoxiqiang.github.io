@@ -30,7 +30,7 @@ runnable2.run();
 
 <!--more-->
 
-## 有参数无返回值
+## 有参数、无返回值 {#有参数无返回值}
 
 ```java
 JButton testButton = new JButton("Test Button");
@@ -41,12 +41,12 @@ testButton.addActionListener(new ActionListener() {
     }
 });
 testButton.addActionListener(e -> System.out
-        .println("Click Detected by Lambda Listner"));
+        .println("Click Detected by Lambda Listener"));
 ```
 
 单参数时可省略括号，形式为 `e -> expression`。
 
-## 有参数有返回值
+## 有参数、有返回值 {#有参数有返回值}
 
 ```java
 List<Person> personList = Person.createShortList();
@@ -65,7 +65,7 @@ Collections.sort(personList,
 
 多参数带返回值的 Lambda 可写成 `(p1, p2) -> { return expression; }`。当类型可推断时，参数类型可以省略。
 
-## @FunctionalInterface 与函数式接口
+## `@FunctionalInterface` 与函数式接口
 
 如果一个接口中只有一个抽象方法，即使不加 `@FunctionalInterface` 注解，Java 8 也会将其视为函数式接口。加上注解可以明确意图，并在违反约定时让编译器报错。
 
@@ -77,12 +77,12 @@ Java 8 在 `java.util.function` 包下提供了多种标准函数式接口：
 
 | 接口 | 描述 |
 |------|------|
-| `Predicate<T>` | 接收参数 T，返回 boolean |
-| `Consumer<T>` | 接收参数 T，无返回值 |
-| `Function<T, R>` | 接收 T，返回 R |
-| `Supplier<T>` | 不接受参数，返回 T（工厂模式） |
-| `UnaryOperator<T>` | 接收 T，返回 T（一元操作） |
-| `BinaryOperator<T>` | 接收两个 T，返回 T（二元操作） |
+| `Predicate<T>` | 接收 `T`，返回 `boolean` |
+| `Consumer<T>` | 接收 `T`，无返回值 |
+| `Function<T, R>` | 接收 `T`，返回 `R` |
+| `Supplier<T>` | 不接受参数，返回 `T`（工厂模式） |
+| `UnaryOperator<T>` | 接收 `T`，返回 `T`（一元操作） |
+| `BinaryOperator<T>` | 接收两个 `T`，返回 `T`（二元操作） |
 
 ## 集合操作与 Stream
 

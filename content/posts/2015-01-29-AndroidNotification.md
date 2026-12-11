@@ -13,7 +13,7 @@ TocOpen: false
 
 > **注意**：本文基于 Android 4.1—5.0 时代的 API 编写。自 Android 8.0 (API 26) 起，所有通知必须归属到通知渠道（Notification Channel）；Android 13 (API 33) 起需要运行时权限 `POST_NOTIFICATIONS`。下文代码示例使用 `NotificationCompat` 以保证对低版本的兼容性，在不同设备上效果可能略有差异。
 
-![notification01](/images/notification01.jpg)
+![Android 通知示例](/images/notification01.jpg)
 
 <!--more-->
 
@@ -96,7 +96,7 @@ mBuilder.setNumber(20); // 通知数字将显示为 20
 
 通知的消失由以下几种情况控制：
 
-- 用户手动清除单条通知，或点击"清除所有"（前提是通知可被清除）
+- 用户手动清除单条通知，或点击“清除所有”（前提是通知可被清除）
 - 创建时调用了 `setAutoCancel()` 且用户点击了该通知
 - 调用了 `NotificationManager.cancel(ID)`，这也会移除正在进行的通知
 - 调用了 `NotificationManager.cancelAll()`，移除所有此前发布的通知
@@ -118,7 +118,7 @@ Android 4.1 引入了大视图（Big Views），让通知能够展示更多内�
 .addAction(R.mipmap.ic_stat_snooze, "snooze", notifyPendingIntent);
 ```
 
-![notification03](/images/notification03.png)
+![BigTextStyle 通知示例](/images/notification03.png)
 
 ### BigPictureStyle
 
@@ -131,7 +131,7 @@ Android 4.1 引入了大视图（Big Views），让通知能够展示更多内�
         .bigPicture(bitmapDrawable.getBitmap()));
 ```
 
-![notification05](/images/notification05.png)
+![BigPictureStyle 通知示例](/images/notification05.png)
 
 ### InboxStyle
 
@@ -147,11 +147,11 @@ Android 4.1 引入了大视图（Big Views），让通知能够展示更多内�
         .addLine("ddddddddddddddddd"));
 ```
 
-![notification04](/images/notification04.png)
+![InboxStyle 通知示例](/images/notification04.png)
 
 ## 进度条通知
 
-通知可以包含进度条。如果能够估算操作总时长和当前进度，使用 determinate 模式显示百分比进度；否则使用 indeterminate 模式显示连续动画进度。
+通知可以包含进度条。如果能够估算操作总时长和当前进度，使用确定进度模式（determinate）显示百分比进度；否则使用不确定进度模式（indeterminate）显示连续动画进度。
 
 ```java
 // 在后台线程中执行耗时操作

@@ -28,7 +28,7 @@ Android provides several options for persisting data, each suited to different u
 
 ## SharedPreferences
 
-Used for storing simple key-value pairs in an XML file. Supports basic data types and String.
+Stores simple key-value pairs in an XML file. Supports primitive types and `String`.
 
 ### Writing
 
@@ -130,7 +130,7 @@ API 8+ provides `File.getFreeSpace()` and `File.getTotalSpace()`. Checking avail
 
 Android includes a built-in SQLite database engine for structured data. Use `SQLiteOpenHelper` to manage database creation and version migration.
 
-> Modern Android development recommends [Room](https://developer.android.com/training/data-storage/room) — a persistence library that provides compile-time query validation, automatic migration, and Coroutine support on top of SQLite.
+> Modern Android development recommends [Room](https://developer.android.com/training/data-storage/room) — a persistence library that provides compile-time query validation, automatic migration, and coroutine support on top of SQLite.
 
 ---
 
@@ -142,7 +142,7 @@ Store data on a remote server via network connections, suitable for cross-device
 
 ## Content Providers
 
-ContentProvider is Android's cross-app data sharing mechanism. It encapsulates the underlying storage (SQLite, files, network, etc.) and exposes data through a URI-based interface.
+A `ContentProvider` is Android’s cross-app data sharing mechanism. It encapsulates the underlying storage (SQLite, files, network, etc.) and exposes data through a URI-based interface.
 
 ---
 

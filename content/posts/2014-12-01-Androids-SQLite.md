@@ -1,5 +1,5 @@
 ---
-title: "Android's SQLite"
+title: "Android 中的 SQLite"
 date: 2014-12-01 22:11:22
 slug: "Androids-SQLite"
 author: "haoxiqiang"
@@ -62,7 +62,7 @@ public class DBHelper extends SQLiteOpenHelper {
 
 ## 数据库文件的存储位置与安全性
 
-数据库文件对应用来说是私有的，默认存储在 `/data/data/(packageName)/database/` 路径下。但需要注意：
+数据库文件对应用来说是私有的，默认存储在 `/data/data/<package-name>/databases/` 路径下。但需要注意：
 
 - 数据库文件**没有加密**，Root 过的设备上任何人都可以直接读取
 - 如需在非 Root 设备上导出数据库文件，需要在应用中先将其复制到公共目录

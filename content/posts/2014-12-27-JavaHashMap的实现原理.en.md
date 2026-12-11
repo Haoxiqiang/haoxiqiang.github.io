@@ -11,13 +11,13 @@ TocOpen: false
 
 HashMap is one of the most frequently asked topics in Java interviews — it effectively tests a candidate's understanding of data structures and engineering trade-offs. This article breaks down its core design and implementation details.
 
-![hashmap01](/images/hashmap01.jpg)
+![HashMap storage structure diagram](/images/hashmap01.jpg)
 
 <!--more-->
 
 ## Storage Structure
 
-HashMap is backed by a `table` array, where each element is a `Node<K,V>` (called `HashMapEntry` in JDK 7). When `put` is called, the key's `hashCode` is computed and mapped to an array index via `hash & (table.length - 1)`. If multiple keys hash to the same index (hash collision), entries are stored as a linked list at that bucket.
+HashMap is backed by a `table` array, where each element is a `Node<K, V>` (called `HashMapEntry` in JDK 7). When `put` is called, the key's `hashCode` is computed and mapped to an array index via `hash & (table.length - 1)`. If multiple keys hash to the same index (hash collision), entries are stored as a linked list at that bucket.
 
 ```java
 @Override public V put(K key, V value) {
@@ -78,11 +78,11 @@ static final int hash(Object key) {
 
 ## Index Calculation: `hash & (length - 1)`
 
-The array length is always a power of 2 by design. `length - 1` in binary is all low-bit 1s, making `hash & (length - 1)` equivalent to `hash % length` — but bitwise AND is much faster than modulo, and the result always falls in `[0, length-1]`.
+The array length is always a power of 2 by design. `length - 1` in binary is all low-bit 1s, making `hash & (length - 1)` equivalent to `hash % length` — but bitwise AND is much faster than modulo, and the result always falls in `[0, length - 1]`.
 
-`h & (length - 1)` example (length=16, so `n-1` = `1111`):
+`h & (length - 1)` example (`length = 16`, so `length - 1` = `1111`):
 
-| hash (binary)   | & | length-1 (1111) | = | Result |
+| hash (binary)   | & | length - 1 (1111) | = | Result |
 |-----------------|---|-----------------|---|--------|
 | 8 (0100)        | & | 15 (1111)       | = | 0100 (8)  |
 | 9 (0101)        | & | 15 (1111)       | = | 0101 (9)  |
@@ -95,7 +95,7 @@ If length is not a power of 2 (e.g., 15), `length - 1` is `1110`. The last bit i
 
 ### Trigger Condition
 
-Resizing triggers when the number of elements exceeds `capacity * loadFactor`. Default `loadFactor = 0.75`, default capacity `16`, so the first threshold is `16 * 0.75 = 12`.
+Resizing triggers when the number of elements exceeds `capacity * loadFactor`. Default `loadFactor = 0.75`, the default capacity is `16`, so the first threshold is `16 * 0.75 = 12`.
 
 Why 0.75? It is a time-space trade-off. A higher load factor (e.g., 1.0) uses space efficiently but increases collisions and lookup cost. A lower factor (e.g., 0.5) speeds lookups but wastes memory. 0.75 is JDK's empirically chosen sweet spot.
 
@@ -116,7 +116,7 @@ JDK 8 brought major changes:
 | Feature | JDK 7 | JDK 8 |
 |---------|-------|-------|
 | Entry name | `HashMapEntry` | `Node` + `TreeNode` subclass |
-| Collision handling | Linked list only (O(n)) | Linked list + Red-black tree (O(log n)) |
+| Collision handling | Linked list only (O(n)) | Linked list + red-black tree (O(log n)) |
 | Treeify threshold | N/A | `TREEIFY_THRESHOLD = 8` |
 | Hash function | 4 perturbations | 1 perturbation |
 | Insertion strategy | Head insertion | Tail insertion |
@@ -138,7 +138,7 @@ HashMap is **not** thread-safe. Concurrent writes can cause circular linked list
 
 - **`ConcurrentHashMap`**: segmented locks (JDK 7) or CAS + synchronized (JDK 8)
 - **`Collections.synchronizedMap()`**: simple wrapper, lower throughput
-- **`HashTable`**: table-wide lock, not recommended
+- **`Hashtable`**: table-wide lock, not recommended
 
 ## References
 

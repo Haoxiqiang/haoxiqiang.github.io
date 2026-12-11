@@ -59,7 +59,7 @@ Supported types: `boolean`, `string`, `dimension`, `enum`, `fraction`, `referenc
     xmlns:hxq="http://schemas.android.com/apk/res/blog.haoxiqiang"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="blog.haoxiqiang.MainActivity" >
+    tools:context="blog.haoxiqiang.MainActivity">
 
     <blog.haoxiqiang.SimpleView
         android:layout_width="wrap_content"
@@ -71,7 +71,7 @@ Supported types: `boolean`, `string`, `dimension`, `enum`, `fraction`, `referenc
 </RelativeLayout>
 ```
 
-The namespace format: `http://schemas.android.com/apk/res/[your package name]` or `http://schemas.android.com/apk/res/auto`.
+Use one of these namespace formats: `http://schemas.android.com/apk/res/[your package name]` or `http://schemas.android.com/apk/res-auto`.
 
 ## Complete Example: View with Circle and Text
 
@@ -147,6 +147,6 @@ The next part will discuss how `onMeasure` works.
 
 ## References
 
-- [Source code BlogCode01](https://github.com/Haoxiqiang/BlogCode)
+- [BlogCode01 source code](https://github.com/Haoxiqiang/BlogCode)
 - [Creating Custom Views - Android Developers](https://developer.android.com/training/custom-views/index.html)
 - [Create custom view components - Android Developers](https://developer.android.com/develop/ui/views/layout/custom-views/custom-components)

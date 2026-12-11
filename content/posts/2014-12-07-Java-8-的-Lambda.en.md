@@ -41,10 +41,10 @@ testButton.addActionListener(new ActionListener() {
     }
 });
 testButton.addActionListener(e -> System.out
-        .println("Click Detected by Lambda Listner"));
+        .println("Click Detected by Lambda Listener"));
 ```
 
-Parentheses can be omitted for single parameters: `e -> expression`.
+Parentheses can be omitted for a single parameter: `e -> expression`.
 
 ## With Parameters and Return Value
 
@@ -65,7 +65,7 @@ Collections.sort(personList,
 
 For multiple parameters with a return value: `(p1, p2) -> { return expression; }`. Parameter types can be omitted when inferable.
 
-## @FunctionalInterface
+## `@FunctionalInterface`
 
 An interface with a single abstract method is treated as a functional interface by Java 8, even without the `@FunctionalInterface` annotation. Adding the annotation makes the intent explicit and triggers a compiler error if the contract is violated.
 
@@ -77,12 +77,12 @@ Java 8 provides standard functional interfaces in `java.util.function`:
 
 | Interface | Description |
 |-----------|-------------|
-| `Predicate<T>` | Takes T, returns boolean |
-| `Consumer<T>` | Takes T, returns void |
-| `Function<T, R>` | Takes T, returns R |
-| `Supplier<T>` | Takes nothing, returns T (factory pattern) |
-| `UnaryOperator<T>` | Takes T, returns T (unary operation) |
-| `BinaryOperator<T>` | Takes two T, returns T (binary operation) |
+| `Predicate<T>` | Takes `T`, returns `boolean` |
+| `Consumer<T>` | Takes `T`, returns no value |
+| `Function<T, R>` | Takes `T`, returns `R` |
+| `Supplier<T>` | Takes no arguments, returns `T` (factory pattern) |
+| `UnaryOperator<T>` | Takes `T`, returns `T` (unary operation) |
+| `BinaryOperator<T>` | Takes two arguments of type `T`, returns `T` |
 
 ## Stream API and Collection Operations
 

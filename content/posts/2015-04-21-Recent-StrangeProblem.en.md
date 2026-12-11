@@ -15,7 +15,7 @@ A collection of obscure Android development issues and their solutions.
 
 ## 1. Android Studio Fails to Compile a New Project
 
-```
+```text
 Error:Execution failed for task :app:mergeDebugResources.
 > Crunching Cruncher ic_launcher.png failed, see logs
 ```
@@ -26,11 +26,11 @@ Error:Execution failed for task :app:mergeDebugResources.
 
 ## 2. Meilan Note Cannot Connect via ADB
 
-When your device won't connect over USB despite all normal conditions being met, you may need to add the USB **Vendor ID**.
+If you have checked the usual settings and your device still won't connect over USB, you may need to add the USB **vendor ID**.
 
 **Solution (macOS)**:
 
-1. Find the Vendor ID via System Information or `system_profiler SPUSBDataType`
+1. Find the vendor ID via System Information or `system_profiler SPUSBDataType`
 2. Edit `~/.android/adb_usb.ini` and append `0x2a45` (Meizu's vendor ID)
 3. Restart ADB and reconnect:
    ```bash
@@ -42,7 +42,7 @@ See: [Android ADB Documentation](https://developer.android.com/studio/command-li
 
 ## 3. App Installation Fails Due to Signature Mismatch
 
-```
+```text
 Package com.example.app signatures do not match the previously installed version; ignoring!
 ```
 

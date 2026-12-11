@@ -1,7 +1,7 @@
 ---
 title: "关于"
 url: "/about/"
-summary: about
+summary: 关于博客与作者
 hidemeta: true
 ShowToc: false
 ---
@@ -18,8 +18,8 @@ ShowToc: false
 
 ## 联系方式
 
-- GitHub: [haoxiqiang](https://github.com/haoxiqiang)
-- Email: haoxiqiang@live.com
+- GitHub：[haoxiqiang](https://github.com/haoxiqiang)
+- 邮箱：<haoxiqiang@live.com>
 
 ## 关于这个博客
 

@@ -17,14 +17,14 @@ A setup checklist for the Android development environment. Tools without specifi
 
 ## Download Locations
 
-- **Google Android Developer** (official): [https://developer.android.com/sdk/index.html](https://developer.android.com/sdk/index.html) (link may be outdated; use the new entry point)
+- **Android Developers** (official): [https://developer.android.com/sdk/index.html](https://developer.android.com/sdk/index.html) (link may be outdated; use the new entry point)
 - **AndroidDevTools** (mirror for users who cannot access Google): [http://www.androiddevtools.cn/](http://www.androiddevtools.cn/) (link may be dead)
 
 ## Required Tools
 
 - **JDK**: JDK 7+ recommended. (Note: Since 2019, Android requires JDK 11+.)
 - **Gradle**: The core build system for Android. Download an offline distribution to speed up builds by configuring a local path in the IDE.
-- **Android SDK Tools**: The latest SDK typically includes proxy configuration. Use domestic mirrors if downloads fail.
+- **Android SDK Tools**: The latest SDK typically includes proxy configuration. Use a local mirror if downloads fail.
 - **Android Studio**: Always use the latest stable version.
 - **Other tools**: Choose as needed.
 
@@ -34,7 +34,7 @@ A setup checklist for the Android development environment. Tools without specifi
 
 This assessment still holds true today — Android Studio, as the official IDE, far surpasses Eclipse ADT in code editing, debugging, performance profiling, and build management.
 
-![android_dev_sdk_01](/images/android_dev_sdk_01.png)
+![Android SDK tools](/images/android_dev_sdk_01.png)
 
 ## References
 

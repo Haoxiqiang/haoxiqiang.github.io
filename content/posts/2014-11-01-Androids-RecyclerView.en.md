@@ -11,7 +11,7 @@ TocOpen: false
 
 RecyclerView is a more flexible replacement for ListView. According to the official documentation, it efficiently maintains a limited collection of scrolling data items, and is recommended when your Views need to interact with user gestures and network data.
 
-![RecyclerView01](/images/RecyclerView01.png)
+![RecyclerView list example](/images/RecyclerView01.png)
 
 <!--more-->
 
@@ -42,11 +42,11 @@ Reference implementation: [RecyclerViewItemAnimators](https://github.com/gabriel
 
 ## Click Handling
 
-RecyclerView does not have an `onItemClickListener` like ListView. The reason is that the original `onItemClickListener` was often confusing — RecyclerView has no strict row or column concept, so each Item View handles its own click events.
+RecyclerView does not have an `onItemClickListener` like ListView. The reason is that the original `onItemClickListener` was often confusing — RecyclerView has no strict row or column concept, so each item view handles its own click events.
 
 Further discussion: [Why doesn't RecyclerView have onItemClickListener()?](http://stackoverflow.com/questions/24885223/why-doesnt-recyclerview-have-onitemclicklistener)
 
-![RecyclerView02](/images/RecyclerView02.png)
+![RecyclerView layout example](/images/RecyclerView02.png)
 
 ## LayoutManager Details
 
@@ -75,11 +75,12 @@ dataSet.addAll(Arrays.asList(LETTERS));
 ```
 
 Two constructors:
+
 - `GridLayoutManager(Context context, int spanCount)` — default vertical layout, `spanCount` controls columns
 - `GridLayoutManager(Context context, int spanCount, int orientation, boolean reverseLayout)` — same options as `LinearLayoutManager`
 
 ## References
 
-- [Source code AndroidRecyclerViewDemo](https://github.com/Haoxiqiang/AndroidRecyclerViewDemo)
+- [AndroidRecyclerViewDemo source code](https://github.com/Haoxiqiang/AndroidRecyclerViewDemo)
 - [Create dynamic lists with RecyclerView - Android Developers](https://developer.android.com/develop/ui/views/layout/recyclerview)
 - [RecyclerView API Reference](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView)

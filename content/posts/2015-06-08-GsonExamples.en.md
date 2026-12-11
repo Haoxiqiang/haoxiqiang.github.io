@@ -17,11 +17,11 @@ Gson is a Java library developed by Google for serializing Java objects to JSON 
 
 ## Performance and Scalability
 
-Benchmark data from a desktop system (dual opteron, 8GB RAM, 64-bit Ubuntu), reproducible via `PerformanceTest`:
+Benchmark data from a desktop system (dual Opteron, 8 GB RAM, 64-bit Ubuntu), reproducible via `PerformanceTest`:
 
-- **Strings**: Deserialization of 25MB+ strings works without issues
-- **Large collections**: Serialization of 1.4M objects, deserialization of 87K objects
-- Gson 1.4 increased array deserialization limits from 80KB to 11MB
+- **Strings**: Strings of 25 MB or more can be deserialized without issues
+- **Large collections**: Serialization of 1.4 million objects, deserialization of 87,000 objects
+- Gson 1.4 increased array deserialization limits from 80 KB to 11 MB
 
 ## Basic Usage
 
@@ -95,8 +95,9 @@ public class A {
 ```
 
 Solutions:
-1. Define B as `static class B`
-2. Provide a custom InstanceCreator (works but not recommended)
+
+1. Define `B` as `static class B`
+2. Provide a custom `InstanceCreator` (works but not recommended)
 
 ## Arrays
 
@@ -113,7 +114,7 @@ gson.toJson(strings);  ==> prints ["abc", "def", "ghi"]
 int[] ints2 = gson.fromJson("[1,2,3,4,5]", int[].class);
 ```
 
-Multi-dimensional arrays are also supported.
+Multidimensional arrays are also supported.
 
 ## Collections
 
@@ -157,13 +158,14 @@ gson.fromJson(json, fooType);
 For `['hello', 5, {name: 'GREETINGS', source: 'guest'}]`:
 
 Three approaches:
+
 1. **Recommended**: Parse each element individually using `JsonParser`
 2. Register a type adapter for `Collection.class`
 3. Use `Collection<MyCollectionMemberType>` with a registered adapter
 
 ## Built-in Type Support
 
-Gson provides built-in serializers/deserializers for `java.net.URL`, `java.net.URI`, plus Joda-Time types (DateTime, Instant) via custom converters.
+Gson provides built-in serializers/deserializers for `java.net.URL`, `java.net.URI`, plus Joda-Time types (`DateTime`, `Instant`) via custom converters.
 
 ## Custom Serialization/Deserialization
 
@@ -186,7 +188,7 @@ String jsonOutput = gson.toJson(someObject);
 
 ## Null Object Support
 
-By default, null fields are omitted. To include them:
+By default, `null` fields are omitted. To include them:
 
 ```java
 Gson gson = new GsonBuilder().serializeNulls().create();
@@ -194,7 +196,7 @@ Gson gson = new GsonBuilder().serializeNulls().create();
 
 ## Versioning
 
-Use `@Since` annotation for versioned field control:
+Use the `@Since` annotation for versioned field control:
 
 ```java
 Gson gson = new GsonBuilder().setVersion(1.0).create();
@@ -203,9 +205,10 @@ Gson gson = new GsonBuilder().setVersion(1.0).create();
 ## Field Exclusion
 
 Built-in mechanisms:
+
 - **Modifier-based**: Exclude `transient` and `static` by default
-- **@Expose annotation**: Whitelist fields for serialization
-- **Custom ExclusionStrategy**: Full programmatic control
+- **`@Expose` annotation**: Whitelist fields for serialization
+- **Custom `ExclusionStrategy`**: Full programmatic control
 
 ## Field Naming
 

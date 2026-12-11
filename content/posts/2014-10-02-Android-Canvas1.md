@@ -9,9 +9,9 @@ ShowToc: true
 TocOpen: false
 ---
 
-View 能将内容显示出来，本质上是"画"出来的——在画板上使用画笔绘制。这里的画布是 `Canvas`，画笔是 `Paint`。通过 `onDraw` 方法获取到的 Canvas 内容可以直接反映到 View 上。
+View 能将内容显示出来，本质上是「画」出来的——在画板上使用画笔绘制。这里的画布是 `Canvas`，画笔是 `Paint`。通过 `onDraw` 方法获取到的 Canvas 内容可以直接反映到 View 上。
 
-![Canvas01](/images/android_canvas01.png)
+![Canvas 和 Paint 的绘制示意](/images/android_canvas01.png)
 
 <!--more-->
 
@@ -32,25 +32,25 @@ Canvas 提供了一系列位置变换方法，用于实现平移、旋转、缩�
 - `translate` — 平移
 - `skew` — 倾斜
 
-![Canvas02](/images/android_canvas02.png)
+![Canvas 变换示意](/images/android_canvas02.png)
 
 ## Canvas 图层（Layer）机制
 
-> 以下内容引用自 [roamer' blog](http://blog.csdn.net/lonelyroamer/article/details/8264189)
+> 以下内容引用自 [roamer's blog](http://blog.csdn.net/lonelyroamer/article/details/8264189)
 
 Canvas 在一般情况下可看作一张画布，所有绘图操作（如 `drawBitmap`、`drawCircle`）都发生在这张画布上。画布还定义了 Matrix、颜色等属性。
 
 如果需要实现相对复杂的绘图操作（如多层动画、地图图层叠加），Canvas 提供了图层（Layer）支持。缺省情况下只有一个图层 Layer。可以按层次绘图，使用 `saveLayerXXX` 创建中间层、`restore` 恢复。
 
-图层按"栈结构"管理：
+图层按栈结构管理：
 
-![Canvas03](/images/android_canvas03.png)
+![Canvas 图层栈示意](/images/android_canvas03.png)
 
-> 引用自 [roamer' blog](http://blog.csdn.net/lonelyroamer/article/details/8264189)
+> 引用自 [roamer's blog](http://blog.csdn.net/lonelyroamer/article/details/8264189)
 
-创建新的 Layer 入栈使用 `saveLayer`、`savaLayerAlpha`；出栈使用 `restore`、`restoreToCount`。Layer 入栈后，后续的 `DrawXXX` 操作都在这个 Layer 上进行；Layer 退栈时，将本层图像"绘制"到上层或 Canvas 上。复制到 Canvas 时可指定透明度。
+创建新的 Layer 入栈使用 `saveLayer`、`saveLayerAlpha`；出栈使用 `restore`、`restoreToCount`。Layer 入栈后，后续的 `drawXXX` 操作都在这个 Layer 上进行；Layer 退栈时，将本层图像绘制到上层或 Canvas 上。复制到 Canvas 时可指定透明度。
 
-![Canvas04](/images/android_canvas04.png)
+![Canvas 图层合成示意](/images/android_canvas04.png)
 
 ## 完整绘制示例
 
@@ -186,7 +186,7 @@ public class CanvasView extends View {
 
 ## 参考
 
-- [roamer' blog - Canvas 详解](http://blog.csdn.net/lonelyroamer/article/details/8264189)
+- [roamer's blog - Canvas 详解](http://blog.csdn.net/lonelyroamer/article/details/8264189)
 - [源码 Canvas(1)](https://github.com/Haoxiqiang/BlogCode/tree/master/Blog02)
 - [Canvas - Android Developers](https://developer.android.com/reference/android/graphics/Canvas)
 - [Paint - Android Developers](https://developer.android.com/reference/android/graphics/Paint)

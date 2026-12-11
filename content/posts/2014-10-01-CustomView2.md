@@ -9,9 +9,9 @@ ShowToc: true
 TocOpen: false
 ---
 
-<!--more-->
-
 在 `ViewGroup` 为子 View 测量时，会通过 `MeasureSpec` 指定测量模式。理解这三种模式是自定义 View 布局的基础。
+
+<!--more-->
 
 ## 测量模式详解
 
@@ -23,7 +23,7 @@ TocOpen: false
 
 ### EXACTLY
 
-ViewGroup 为子 View 指定了精确的尺寸。当子 View 的 `layout_width` 或 `layout_height` 设置为具体数值或 `match_parent` 时，父容器会传递此模式。子 View 必须在给定大小内完成绘制。
+`ViewGroup` 为子 View 指定了精确的尺寸。当子 View 的 `layout_width` 或 `layout_height` 设置为具体数值或 `match_parent` 时，父容器会传递此模式。子 View 必须在给定大小内完成绘制。
 
 ### AT_MOST
 

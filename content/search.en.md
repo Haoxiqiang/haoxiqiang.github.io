@@ -2,6 +2,6 @@
 title: "Search"
 layout: "search"
 url: "/en/search/"
-summary: search
-placeholder: "Search..."
+summary: Search blog posts
+placeholder: "Search…"
 ---

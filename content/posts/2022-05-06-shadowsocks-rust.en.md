@@ -9,7 +9,7 @@ ShowToc: true
 TocOpen: false
 ---
 
-During the recent holiday, I reorganized the home network with the goal of streaming 4K content without buffering. Since I was rebuilding the server anyway, I decided to migrate from the old setup to the new shadowsocks-rust implementation.
+During the recent holiday, I reorganized the home network with the goal of streaming 4K content without buffering. Since I was rebuilding the server anyway, I decided to migrate from the old setup to the new `shadowsocks-rust` implementation.
 
 ## System Update
 
@@ -17,7 +17,7 @@ During the recent holiday, I reorganized the home network with the goal of strea
 sudo apt update && sudo apt upgrade
 ```
 
-## Installing and Configuring SS
+## Installing and Configuring Shadowsocks {#installing-and-configuring-ss}
 
 ### Option 1: Build from Source via Cargo
 
@@ -39,7 +39,7 @@ sudo apt install build-essential
 cargo install shadowsocks-rust
 ```
 
-### Option 2: Download Prebuilt Binary
+### Option 2: Download a Prebuilt Binary {#option-2-download-prebuilt-binary}
 
 ```bash
 wget https://github.com/shadowsocks/shadowsocks-rust/releases/download/v1.14.3/shadowsocks-v1.14.3.x86_64-unknown-linux-gnu.tar.xz
@@ -145,7 +145,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/vaxilu/x-ui/master/install.sh)
 ```
 
 ```bash
-# Install acme.sh and create HTTPS certificate
+# Install acme.sh and create an HTTPS certificate
 curl https://get.acme.sh | sh -s email=your@email.com
 ~/.acme.sh/acme.sh --register-account -m your@email.com
 ~/.acme.sh/acme.sh --issue -d yourdomain --standalone

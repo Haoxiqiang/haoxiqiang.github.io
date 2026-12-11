@@ -21,7 +21,7 @@ TocOpen: false
 
 ## 什么是 Lorem ipsum？
 
-Lorem ipsum 从 15 世纪开始就被广泛用于西方的印刷和设计领域。电脑排版普及后，这段被传统印刷产业使用几百年的无意义文字又再度流行。由于它以 "Lorem ipsum" 开头，常被用于标题测试，所以一般称为 Lorem ipsum（简称 Lipsum）。
+Lorem ipsum 从 15 世纪开始就被广泛用于西方的印刷和设计领域。电脑排版普及后，这段被传统印刷产业使用几百年的无意义文字又再度流行。由于它以「Lorem ipsum」开头，常被用于标题测试，所以一般称为 Lorem ipsum（简称 Lipsum）。
 
 常见的 Lorem ipsum 段落：
 

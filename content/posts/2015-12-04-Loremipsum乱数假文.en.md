@@ -15,7 +15,7 @@ A colleague asked me today what this text meant:
 
 <!--more-->
 
-At first glance it looked like English, but I could not understand it. After some searching, it turned out to be Latin. Why would a programmer write something like this?
+At first glance, it looked like English, but I could not understand it. After some searching, it turned out to be Latin. Why would a programmer write something like this?
 
 ---
 
@@ -37,7 +37,7 @@ People used to think this was just meaningless text designed to let viewers focu
 
 Some later versions replace letters with K, W, Z (which do not exist in Latin) to match the letter frequency of modern English, or add words like "zzril" and "takimata."
 
-In short: it is placeholder text for checking layouts during design. Looks fancy, but it is just filler.
+In short, it is placeholder text for checking layouts during design. It looks surprisingly fancy.
 
 ## References
 

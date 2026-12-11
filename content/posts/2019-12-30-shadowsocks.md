@@ -19,7 +19,7 @@ TocOpen: false
 apt update && apt upgrade -y
 ```
 
-## 安装并配置 Shadowsocks (Python 版)
+## 安装并配置 Shadowsocks（Python 版） {#安装并配置-shadowsocks-python-版}
 
 ### 安装
 
@@ -37,13 +37,13 @@ vi /etc/shadowsocks/config.json
 
 ```json
 {
-    "server":"::",
-    "server_port":8888,
+    "server": "::",
+    "server_port": 8888,
     "local_address": "127.0.0.1",
-    "local_port":1080,
-    "password":"your-password",
-    "timeout":300,
-    "method":"aes-256-cfb",
+    "local_port": 1080,
+    "password": "your-password",
+    "timeout": 300,
+    "method": "aes-256-cfb",
     "fast_open": true
 }
 ```
@@ -185,4 +185,4 @@ netstat -tunlp
 - [Shadowsocks-rust (推荐替代)](https://github.com/shadowsocks/shadowsocks-rust)
 - [Google BBR 拥塞控制算法](https://github.com/google/bbr)
 - [TCP BBR 官方文档 - kernel.org](https://www.kernel.org/doc/Documentation/networking/bbr.txt)
-- [ArchLinux Wiki: Shadowsocks](https://wiki.archlinux.org/title/Shadowsocks)
+- [Arch Linux Wiki: Shadowsocks](https://wiki.archlinux.org/title/Shadowsocks)

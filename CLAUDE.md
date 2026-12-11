@@ -31,7 +31,6 @@ No test/lint framework exists; no Makefile or package.json.
 - **Theme**: [PaperMod](https://github.com/adityatelange/hugo-PaperMod) (git submodule at `themes/PaperMod/`).
 - **Multilingual**: Chinese (`zh`, default) and English (`en`). Chinese posts `slug.md`, English `slug.en.md` in same directory.
 - **Pages**: `content/about.md`, `content/archives.md`, `content/search.md` — each has `.en.md` counterpart.
-- **Comments**: Giscus (GitHub Discussions), configured in `hugo.yaml` under `params.giscus`.
 - **Search**: Fuse.js (client-side), search index built via Hugo JSON output.
 - **No custom layouts yet** — `layouts/` is empty; all customization is via `hugo.yaml`.
 - **CI/CD**: `.github/workflows/hugo.yml` — builds with `--minify`, deploys to Pages.

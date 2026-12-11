@@ -13,7 +13,7 @@ The notification system is a critical channel for user-app interaction on Androi
 
 > **Note**: This article was written for the Android 4.1–5.0 era APIs. Starting from Android 8.0 (API 26), all notifications must be assigned to a Notification Channel. Android 13 (API 33) introduced the `POST_NOTIFICATIONS` runtime permission. The code examples below use `NotificationCompat` for backward compatibility; visual results may vary across devices.
 
-![notification01](/images/notification01.jpg)
+![Android notification example](/images/notification01.jpg)
 
 <!--more-->
 
@@ -117,7 +117,7 @@ For displaying lengthy text:
 .addAction(R.mipmap.ic_stat_snooze, "snooze", notifyPendingIntent);
 ```
 
-![notification03](/images/notification03.png)
+![BigTextStyle notification example](/images/notification03.png)
 
 ### BigPictureStyle
 
@@ -130,7 +130,7 @@ For displaying a large image:
         .bigPicture(bitmapDrawable.getBitmap()));
 ```
 
-![notification05](/images/notification05.png)
+![BigPictureStyle notification example](/images/notification05.png)
 
 ### InboxStyle
 
@@ -146,7 +146,7 @@ For displaying a list of multiple messages:
         .addLine("ddddddddddddddddd"));
 ```
 
-![notification04](/images/notification04.png)
+![InboxStyle notification example](/images/notification04.png)
 
 ## Progress Bar Notifications
 

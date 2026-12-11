@@ -30,13 +30,13 @@ Enable Developer Options on your device (Settings > About Phone > tap Build Numb
 
 Navigate to `chrome://inspect` in desktop Chrome and verify that **Discover USB devices** is checked. On first connection, your device may show an authorization prompt — tap OK.
 
-![chrome-discover-usb](/images/chrome-discover-usb.png)
+![USB device discovery in Chrome](/images/chrome-discover-usb.png)
 
 ### 3. Inspect Browser Tabs
 
 Chrome will list open tabs from your device. Click **inspect** to open DevTools.
 
-![chrome-inspect-tabs](/images/chrome-inspect-tabs.png)
+![Browser tabs available for inspection in Chrome](/images/chrome-inspect-tabs.png)
 
 ### 4. Debug WebViews in Your App
 
@@ -50,35 +50,35 @@ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
 
 > It's recommended to guard this with a debug-build check or compile-time flag for production builds.
 
-![chrome-debug-webview](/images/chrome-debug-webview.png)
+With the app running, open `chrome://inspect` and click **inspect** next to your WebView.
 
 ### 5. Screencast
 
-Click the **Screencast** icon in DevTools to see the device screen in real-time and interact with it directly from your desktop.
+Click the **Screencast** icon in DevTools to see the device screen in real time and interact with it directly from your desktop.
 
-![screencast-icon-location](/images/screencast-icon-location.png)
+![Screencast button in DevTools](/images/screencast-icon-location.png)
 
 ## Debugging Tips
 
 - Press **F5** (or **Cmd+R** on Mac) to reload a remote page from DevTools
-- Use the Network panel to view the waterfall under actual mobile cellular conditions
+- Use the Network panel to view the waterfall over a mobile network
 - Use the Timeline panel to analyze rendering and CPU usage — mobile hardware is significantly slower than your development machine
 - If your device can't reach your development server, use Port Forwarding or Virtual Host Mapping
 
 ## Port Forwarding
 
-Your phone often can't reach your development server directly (different networks, corporate VPN, etc.). Port forwarding creates a TCP listener on your device that tunnels traffic through USB to your development machine.
+Your phone often can't reach your development server directly (for example, when the devices are on different networks or you use a corporate VPN). Port forwarding creates a TCP listener on your device that tunnels traffic through USB to your development machine.
 
 Steps:
 
 1. Open `chrome://inspect`
 2. Click **Port Forwarding**
 3. Set **Device port** (default 8080) — the port your device will listen on
-4. Set **Host** to your dev server's IP and port (port must be 1024-65535)
+4. Set **Host** to your dev server's IP and port (port must be between 1024 and 65535)
 5. Check **Enable port forwarding**
 6. Click **Done**
 
-![port-forwarding-on-device](/images/port-forwarding-on-device.png)
+![Chrome port forwarding settings](/images/port-forwarding-on-device.png)
 
 ## Virtual Host Mapping
 

@@ -9,7 +9,7 @@ ShowToc: true
 TocOpen: false
 ---
 
-Network instability at the office was affecting work, so I set up a Shadowsocks server on my VPS for source code pulls. The steps below work on most Linux distributions and have been tested on Ubuntu 16.04 and 18.04.
+Network instability at the office was affecting work, so I set up a Shadowsocks server on my VPS to pull source code. The steps below work on most Linux distributions and have been tested on Ubuntu 16.04 and 18.04.
 
 > **2024 Update:** The Python version of `shadowsocks` used in this guide is no longer maintained. The actively maintained implementation is [shadowsocks-rust](https://github.com/shadowsocks/shadowsocks-rust), which offers better performance and support for modern encryption protocols. For a fresh setup, refer to the [shadowsocks-rust documentation](https://github.com/shadowsocks/shadowsocks-rust). The original Python-based steps are preserved below for reference.
 
@@ -37,13 +37,13 @@ vi /etc/shadowsocks/config.json
 
 ```json
 {
-    "server":"::",
-    "server_port":8888,
+    "server": "::",
+    "server_port": 8888,
     "local_address": "127.0.0.1",
-    "local_port":1080,
-    "password":"your-password",
-    "timeout":300,
-    "method":"aes-256-cfb",
+    "local_port": 1080,
+    "password": "your-password",
+    "timeout": 300,
+    "method": "aes-256-cfb",
     "fast_open": true
 }
 ```
@@ -185,4 +185,4 @@ netstat -tunlp
 - [Shadowsocks-rust (Recommended Replacement)](https://github.com/shadowsocks/shadowsocks-rust)
 - [Google BBR Congestion Control](https://github.com/google/bbr)
 - [TCP BBR Documentation - kernel.org](https://www.kernel.org/doc/Documentation/networking/bbr.txt)
-- [ArchLinux Wiki: Shadowsocks](https://wiki.archlinux.org/title/Shadowsocks)
+- [Arch Linux Wiki: Shadowsocks](https://wiki.archlinux.org/title/Shadowsocks)

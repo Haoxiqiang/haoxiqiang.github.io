@@ -9,25 +9,25 @@ ShowToc: true
 TocOpen: false
 ---
 
-App Widget 是 Android 中的一种微型应用视图,可以嵌入到其他应用(如桌面 Home Screen)中,并支持周期性更新。最常见的例子就是桌面 Widget,比如天气小部件、音乐播放器控件等。
+App Widget 是 Android 中的一种微型应用视图，可以嵌入到其他应用（如桌面 Home Screen）中，并支持周期性更新。最常见的例子就是桌面 Widget，比如天气小部件、音乐播放器控件等。
 
-![appwidget](/images/appwidget.png)
+![Android 桌面小部件示例](/images/appwidget.png)
 
 <!--more-->
 
 ## 基本架构
 
-一个 App Widget 由以下组件构成:
+一个 App Widget 由以下组件构成：
 
-- **AppWidgetProviderInfo**:定义 Widget 的元数据(布局、更新频率、尺寸等),在 XML 中声明
-- **AppWidgetProvider**:继承自 BroadcastReceiver,处理 Widget 的生命周期事件
-- **View Layout**:Widget 的界面布局,使用 RemoteViews 构建
+- **AppWidgetProviderInfo**：定义 Widget 的元数据（布局、更新频率、尺寸等），在 XML 中声明
+- **AppWidgetProvider**：继承自 `BroadcastReceiver`，处理 Widget 的生命周期事件
+- **View Layout**：Widget 的界面布局，使用 `RemoteViews` 构建
 
 ## 关键生命周期方法
 
 | 方法 | 触发时机 |
 |------|----------|
-| `onUpdate()` | 到达更新周期时触发,是唯一必须实现的方法 |
+| `onUpdate()` | 到达更新周期时触发，是唯一必须实现的方法 |
 | `onAppWidgetOptionsChanged()` | Widget 尺寸变化时触发 |
 | `onEnabled(Context)` | 第一个 Widget 实例被创建时触发 |
 | `onDisabled(Context)` | 最后一个 Widget 实例被移除时触发 |
@@ -51,7 +51,7 @@ App Widget 是 Android 中的一种微型应用视图,可以嵌入到其他应�
 
 ### 2. 创建布局
 
-Widget 布局使用 RemoteViews,支持的控件有限(主要是 FrameLayout、LinearLayout、RelativeLayout、GridLayout、Button、TextView、ImageView 等):
+Widget 布局使用 `RemoteViews`，支持的控件有限（主要是 FrameLayout、LinearLayout、RelativeLayout、GridLayout、Button、TextView、ImageView 等）：
 
 `res/layout/example_appwidget.xml`:
 
@@ -85,7 +85,7 @@ public class ExampleAppWidgetProvider extends AppWidgetProvider {
 }
 ```
 
-### 4. 在 AndroidManifest 中声明
+### 4. 在 AndroidManifest.xml 中声明 {#4-在-androidmanifest-中声明}
 
 ```xml
 <receiver android:name=".ExampleAppWidgetProvider">

@@ -11,7 +11,7 @@ TocOpen: false
 
 An App Widget is a miniature application view that can be embedded into other applications (such as the Home screen) and receive periodic updates. Common examples include weather widgets and music player controls.
 
-![appwidget](/images/appwidget.png)
+![Android home screen widget example](/images/appwidget.png)
 
 <!--more-->
 
@@ -20,8 +20,8 @@ An App Widget is a miniature application view that can be embedded into other ap
 An App Widget consists of three core components:
 
 - **AppWidgetProviderInfo**: metadata defining the widget (layout, update frequency, size), declared in XML
-- **AppWidgetProvider**: extends BroadcastReceiver, handles widget lifecycle events
-- **View Layout**: the widget's UI layout, built using RemoteViews
+- **AppWidgetProvider**: extends `BroadcastReceiver` and handles widget lifecycle events
+- **View Layout**: the widget's UI layout, built using `RemoteViews`
 
 ## Key Lifecycle Methods
 
@@ -85,7 +85,7 @@ public class ExampleAppWidgetProvider extends AppWidgetProvider {
 }
 ```
 
-### 4. Declare in AndroidManifest
+### 4. Declare in AndroidManifest.xml {#4-declare-in-androidmanifest}
 
 ```xml
 <receiver android:name=".ExampleAppWidgetProvider">

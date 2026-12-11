@@ -1,5 +1,5 @@
 ---
-title: "Bezier Curve Practice"
+title: "Bézier Curve Practice"
 date: 2015-03-04 14:11:48
 slug: "BezierCurvePractice"
 author: "haoxiqiang"
@@ -11,15 +11,19 @@ TocOpen: false
 
 Bézier curves are widely used in computer graphics to model smooth curves. They were independently developed by French engineers Pierre Bézier (Renault) and Paul de Casteljau (Citroën) in the 1960s.
 
-![Bézier_3_big](/images/Bézier_3_big.svg.png)![Bézier_3_big_gif](/images/Bézier_3_big.gif)
+![Cubic Bézier curve and its control points](/images/Bézier_3_big.svg.png)
+
+![Animation of a cubic Bézier curve being traced](/images/Bézier_3_big.gif)
 
 <!--more-->
 
 ## Mathematical Definition
 
-A Bézier curve is defined by a vector function `B(t)` that traces from control points `P0, P1, ..., Pn`, with parameter `t` in `[0, 1]`. The general formula of degree n is:
+A Bézier curve is defined by a vector function `B(t)` determined by control points `P0, P1, ..., Pn`, with parameter `t` in `[0, 1]`. The general formula of degree n is:
 
-$$\mathbf{B}(t) = \sum_{i=0}^{n} \binom{n}{i} t^{i} (1-t)^{n-i} \mathbf{P}_i \quad , \quad t \in [0, 1]$$
+<p><strong><var>B</var></strong>(<var>t</var>) = ∑<sub><var>i</var> = 0</sub><sup><var>n</var></sup> <var>C</var>(<var>n</var>, <var>i</var>) <var>t</var><sup><var>i</var></sup>(1 − <var>t</var>)<sup><var>n</var> − <var>i</var></sup> <strong><var>P</var></strong><sub><var>i</var></sub>, <var>t</var> ∈ [0, 1]</p>
+
+Here, <var>C</var>(<var>n</var>, <var>i</var>) is the binomial coefficient.
 
 ## Common Degrees
 
@@ -27,7 +31,7 @@ $$\mathbf{B}(t) = \sum_{i=0}^{n} \binom{n}{i} t^{i} (1-t)^{n-i} \mathbf{P}_i \qu
 
 Two control points `P0` and `P1` — simply a straight line between them:
 
-$$\mathbf{B}(t)=\mathbf{P}_0 + (\mathbf{P}_1-\mathbf{P}_0)t=(1-t)\mathbf{P}_0 + t\mathbf{P}_1 \mbox{ , } t \in [0,1]$$
+<p><strong><var>B</var></strong>(<var>t</var>) = <strong><var>P</var></strong><sub>0</sub> + (<strong><var>P</var></strong><sub>1</sub> − <strong><var>P</var></strong><sub>0</sub>)<var>t</var> = (1 − <var>t</var>) <strong><var>P</var></strong><sub>0</sub> + <var>t</var><strong><var>P</var></strong><sub>1</sub>, <var>t</var> ∈ [0, 1]</p>
 
 ```java
 private float getLinearBezier(float t, float p0, float p1) {
@@ -39,13 +43,13 @@ private float getLinearBezier(float t, float p0, float p1) {
 
 Three control points `P0, P1, P2`:
 
-$$\mathbf{B}(t) = (1 - t)^{2}\mathbf{P}_0 + 2t(1 - t)\mathbf{P}_1 + t^{2}\mathbf{P}_2 \mbox{ , } t \in [0,1]$$
+<p><strong><var>B</var></strong>(<var>t</var>) = (1 − <var>t</var>)<sup>2</sup> <strong><var>P</var></strong><sub>0</sub> + 2<var>t</var>(1 − <var>t</var>) <strong><var>P</var></strong><sub>1</sub> + <var>t</var><sup>2</sup> <strong><var>P</var></strong><sub>2</sub>, <var>t</var> ∈ [0, 1]</p>
 
 ### Cubic (3rd degree) Bézier Curve
 
-Four control points `P0, P1, P2, P3` — the most commonly used in practice:
+Cubic Bézier curves use four control points (`P0`, `P1`, `P2`, and `P3`). This degree is the most common in practice.
 
-$$\mathbf{B}(t) = (1 - t)^3\mathbf{P}_0 + 3t(1 - t)^2\mathbf{P}_1 + 3t^2(1 - t)\mathbf{P}_2 + t^3\mathbf{P}_3 \quad , \quad t \in [0, 1]$$
+<p><strong><var>B</var></strong>(<var>t</var>) = (1 − <var>t</var>)<sup>3</sup> <strong><var>P</var></strong><sub>0</sub> + 3<var>t</var>(1 − <var>t</var>)<sup>2</sup> <strong><var>P</var></strong><sub>1</sub> + 3<var>t</var><sup>2</sup>(1 − <var>t</var>) <strong><var>P</var></strong><sub>2</sub> + <var>t</var><sup>3</sup> <strong><var>P</var></strong><sub>3</sub>, <var>t</var> ∈ [0, 1]</p>
 
 ## Key Properties
 

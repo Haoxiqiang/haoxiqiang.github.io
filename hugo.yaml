@@ -1,7 +1,8 @@
 baseURL: "https://blog.substitute.tech"
 title: "Haoxiqiang's Blog"
 theme: "PaperMod"
-paginate: 10
+pagination:
+  pagerSize: 10
 defaultContentLanguage: zh
 defaultContentLanguageInSubdir: false
 
@@ -106,13 +107,13 @@ params:
   hideSummary: false
   showtoc: true
   tocopen: false
-  comments: true
 
   assets:
     favicon: "img/favicons/favicon.ico"
     favicon16x16: "img/favicons/favicon-16x16.png"
     favicon32x32: "img/favicons/favicon-32x32.png"
     apple_touch_icon: "img/favicons/apple-touch-icon.png"
+    safari_pinned_tab: "img/favicons/favicon.svg"
 
   socialIcons:
     - name: github
@@ -121,20 +122,6 @@ params:
       url: "mailto:haoxiqiang@live.com"
     - name: rss
       url: "index.xml"
-
-  # Giscus comments
-  giscus:
-    repo: "haoxiqiang/haoxiqiang.github.io"
-    repoID: ""
-    category: ""
-    categoryID: ""
-    mapping: "pathname"
-    strict: "0"
-    reactionsEnabled: "1"
-    emitMetadata: "0"
-    inputPosition: "top"
-    theme: "preferred_color_scheme"
-    lang: "zh-CN"
 
   fuseOpts:
     isCaseSensitive: false

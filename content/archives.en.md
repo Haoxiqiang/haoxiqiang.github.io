@@ -2,5 +2,5 @@
 title: "Archives"
 layout: "archives"
 url: "/en/archives/"
-summary: archives
+summary: Browse posts by date
 ---

@@ -2,7 +2,7 @@
 title: "Blog Migration: From Jekyll Chirpy to Hugo PaperMod"
 date: 2026-06-26
 slug: "blog-migration-to-hugo"
-description: "Documenting the migration from Jekyll + Chirpy to Hugo + PaperMod, including selection analysis and GitHub Pages best practices in 2026"
+description: "Documenting the migration from Jekyll + Chirpy to Hugo + PaperMod, including the choice of tools and GitHub Pages best practices in 2026"
 author: "haoxiqiang"
 tags: ["hugo", "github-pages", "blog", "jekyll"]
 categories: ["Blog"]
@@ -23,8 +23,8 @@ Before making a choice, I compared the current mainstream static site generators
 | SSG | Language | Build Speed | Highlights |
 |-----|----------|-------------|------------|
 | Jekyll | Ruby | Moderate | Native GitHub Pages support, most mature ecosystem |
-| Hugo | Go | Extremely fast (<1ms/page) | Single binary, zero dependencies |
-| Astro | JS/TS | Fast | Zero JS by default, Island Architecture |
+| Hugo | Go | Extremely fast (under 1 ms per page) | Single binary, zero dependencies |
+| Astro | JS/TS | Fast | No JavaScript by default, islands architecture |
 | 11ty | JS | Fast | Flexible, multi-template engine |
 | Zola | Rust | Extremely fast | Single binary, built-in Sass/highlighting |
 
@@ -32,7 +32,7 @@ Before making a choice, I compared the current mainstream static site generators
 
 After evaluation, Hugo + PaperMod was the winner:
 
-1. **Build speed** — 54 posts built in <100ms, Jekyll takes seconds
+1. **Build speed** — Hugo built 54 posts in under 100 ms, compared with several seconds for Jekyll
 2. **PaperMod theme** — Minimal, elegant, content-focused, perfect dark mode
 3. **Zero Ruby dependency** — Single `hugo` binary, ready to go
 4. **Native multilingual support** — Hugo's built-in i18n works great for Chinese/English
@@ -84,7 +84,7 @@ With `defaultContentLanguage: zh` in the config, English versions are accessible
 
 ### 4. GitHub Actions Deployment
 
-Using [peaceiris/actions-hugo](https://github.com/peaceiris/actions-hugo) along with GitHub's official Pages deployment actions:
+At the time of migration, the workflow used [peaceiris/actions-hugo](https://github.com/peaceiris/actions-hugo) and GitHub's official Pages deployment actions:
 
 ```yaml
 name: Deploy Hugo site to Pages
@@ -141,14 +141,15 @@ Key recommendations for using GitHub Pages today:
 
 ### Deployment Method
 
-**Use GitHub Actions** — branch-based deployment is outdated. Actions advantages:
-- Not limited to Jekyll; use any SSG
+**Use GitHub Actions** — branch-based deployment is outdated. Actions give you:
+
+- Support for other static site generators
 - Full control over build environment
 - Always using the latest tool versions
 
 ### Performance Optimization
 
-- Enable `minify` for compressed output
+- Build with `--minify` to reduce output size
 - Leverage CDN (GitHub Pages includes Fastly CDN)
 - Use WebP format for images
 - Enable PWA caching for offline access
@@ -156,12 +157,12 @@ Key recommendations for using GitHub Pages today:
 ### Custom Domain
 
 1. Place a `CNAME` file in the repository root
-2. Configure DNS CNAME pointing to `<username>.github.io`
+2. Configure a DNS CNAME record pointing to `<username>.github.io`
 3. GitHub auto-provisions HTTPS certificates
 
 ### Content Management
 
-- Write in Markdown, git push to deploy
+- Write in Markdown and run `git push` to deploy
 - Use `archetypes` templates for quick post creation
 - Use `draft: true` to manage drafts
 
@@ -169,7 +170,7 @@ Key recommendations for using GitHub Pages today:
 
 | Dimension | Before (Jekyll) | After (Hugo) |
 |-----------|-----------------|--------------|
-| Build time | ~5s | <100ms |
+| Build time | About 5 s | Under 100 ms |
 | Dependencies | Ruby + Bundler | Single binary |
 | Theme | Chirpy 7.1.1 | PaperMod |
 | Multilingual | Not supported | Native support |

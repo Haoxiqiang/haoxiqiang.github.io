@@ -23,8 +23,8 @@ TocOpen: true
 | SSG | 语言 | 构建速度 | 特点 |
 |-----|------|----------|------|
 | Jekyll | Ruby | 中等 | GitHub Pages 原生支持，生态最成熟 |
-| Hugo | Go | 极快 (<1ms/页) | 单二进制，零依赖 |
-| Astro | JS/TS | 快 | 默认零 JS 输出，Island Architecture |
+| Hugo | Go | 极快 （每页不到 1 ms） | 单二进制，零依赖 |
+| Astro | JS/TS | 快 | 默认不输出 JavaScript，支持群岛架构 |
 | 11ty | JS | 快 | 灵活，多模板引擎 |
 | Zola | Rust | 极快 | 单二进制，内置 Sass/语法高亮 |
 
@@ -32,7 +32,7 @@ TocOpen: true
 
 经过评估，最终选择 Hugo + PaperMod：
 
-1. **构建速度** — 54 篇文章构建时间 <100ms，Jekyll 需要数秒
+1. **构建速度** — 54 篇文章的构建时间不到 100 ms，Jekyll 需要数秒
 2. **PaperMod 主题** — 极简优雅，专注内容，暗色模式完美
 3. **零 Ruby 依赖** — `hugo` 单个二进制文件，装完即用
 4. **多语言原生支持** — Hugo 内置 i18n 机制，对中英双语友好
@@ -84,7 +84,7 @@ content/posts/
 
 ### 4. GitHub Actions 部署
 
-利用 [peaceiris/actions-hugo](https://github.com/peaceiris/actions-hugo) 和 GitHub 官方的 Pages 部署 action：
+利用 [peaceiris/actions-hugo](https://github.com/peaceiris/actions-hugo) 和 GitHub 官方的 Pages 部署操作。下面是迁移时的工作流示例：
 
 ```yaml
 name: Deploy Hugo site to Pages
@@ -142,6 +142,7 @@ jobs:
 ### 部署方式
 
 **推荐使用 GitHub Actions**，不再使用旧的分支部署模式。Actions 方式的优势：
+
 - 不限于 Jekyll，可使用任何 SSG
 - 构建环境完全可控
 - 始终使用最新版本的工具
@@ -161,7 +162,7 @@ jobs:
 
 ### 内容管理
 
-- Markdown 写作，git push 即部署
+- 用 Markdown 写作，运行 `git push` 后自动部署
 - 使用 `archetypes` 模板快速创建新文章
 - 利用 `draft: true` 管理草稿
 
@@ -169,8 +170,8 @@ jobs:
 
 | 维度 | 之前（Jekyll） | 之后（Hugo） |
 |------|---------------|-------------|
-| 构建时间 | ~5s | <100ms |
-| 依赖安装 | Ruby + Bundler | 单个 binary |
+| 构建时间 | 约 5 秒 | 不到 100 ms |
+| 依赖安装 | Ruby + Bundler | 单个二进制文件 |
 | 主题 | Chirpy 7.1.1 | PaperMod |
 | 多语言 | 不支持 | 原生支持 |
 | 搜索 | 无 | Fuse.js 全文搜索 |

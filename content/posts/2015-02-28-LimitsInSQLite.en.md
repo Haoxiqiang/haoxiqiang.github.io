@@ -11,7 +11,7 @@ TocOpen: false
 
 While debugging a recent bug, I ran into a peculiar issue: `android.database.sqlite.SQLiteFullException: database or disk is full (code 13)`. After extensive research without a definitive root cause, I am sharing my findings here in the hope that others with similar experiences can help shed light on this.
 
-![limitsinsqlite01](/images/limitsinsqlite01.png)
+![SQLiteFullException log](/images/limitsinsqlite01.png)
 
 <!--more-->
 
@@ -67,11 +67,11 @@ Every database consists of one or more "pages." Page sizes are powers of two bet
 
 ## Investigation Directions
 
-Given that SQLite's own limits far exceed any realistic scenario for my case, the focus should shift elsewhere. Two directions worth exploring.
+Given that SQLite's own limits far exceed any realistic scenario for my case, the focus should shift elsewhere. Two directions are worth exploring.
 
 ### Database Size and VACUUM
 
-If you delete a lot of data but the database file does not shrink — this is not a bug. SQLite adds the freed space to an internal "free-list" and reuses it on the next insert, but it does not return space to the operating system.
+If you delete a lot of data but the database file does not shrink — this is not a bug. SQLite adds the freed space to an internal freelist and reuses it on the next insert, but it does not return space to the operating system.
 
 To reclaim space, run the VACUUM command:
 
@@ -79,7 +79,7 @@ To reclaim space, run the VACUUM command:
 VACUUM;
 ```
 
-VACUUM rebuilds the database from scratch, producing a minimal file with an empty free-list. However, it requires up to 2x the original file size in temporary disk space and can be slow.
+VACUUM rebuilds the database from scratch, producing a minimal file with an empty freelist. However, it requires up to twice the original file size in temporary disk space and can be slow.
 
 As an alternative, enable auto-vacuum mode:
 

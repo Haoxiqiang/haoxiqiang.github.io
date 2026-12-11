@@ -51,7 +51,7 @@ unsigned char *encode_by_rsa(const char *public_key, unsigned const char *input)
 
 ## The Root Cause: Randomized Padding
 
-**Whether using an RSA private key for signing or a public key for encryption, the data must first be padded before the cryptographic operation. The padding process introduces pseudo-randomness.** This is why the same input with the same key produces different output each time.
+**Whether using an RSA private key for signing or a public key for encryption, the data must first be padded before the cryptographic operation. The padding process introduces pseudo-randomness.** This is why the same plaintext and key can produce different ciphertext on each call.
 
 ### Padding Schemes
 

@@ -1,5 +1,5 @@
 ---
-title: "Android's Palette"
+title: "Android 的 Palette"
 date: 2014-11-03 10:01:22
 slug: "Androids-Palette"
 author: "haoxiqiang"
@@ -11,7 +11,7 @@ TocOpen: false
 
 Palette 是 Android Support Library（现已迁移至 AndroidX `palette` 库）提供的取色工具，可以从 Bitmap 中自动提取一组代表色。在 Material Design 中，从图片提取色彩并应用到 UI 元素是常见的设计手法，Palette 让这一过程变得非常简单。
 
-![palette01](/images/palette01.png)
+![Palette 取色示例](/images/palette01.png)
 
 <!--more-->
 
@@ -52,7 +52,7 @@ public static AsyncTask<Bitmap, Void, Palette> generateAsync (
 
 `numColors` 控制提取的颜色数量，取值取决于图片类型：
 
-> 风景照推荐 12-16，人物肖像建议 24-32。
+> 风景照推荐 12 至 16 种颜色，人物肖像建议 24 至 32 种。
 
 数量越少生成速度越快，越多则色彩越精细。如果未指定，默认值为 16。
 

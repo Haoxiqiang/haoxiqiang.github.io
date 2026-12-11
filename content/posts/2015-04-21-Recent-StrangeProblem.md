@@ -15,7 +15,7 @@ Android 开发中偶尔会遇到一些看似莫名其妙的问题，记录在这
 
 ## 1. Android Studio 新建工程直接报编译错误
 
-```
+```text
 Error:Execution failed for task :app:mergeDebugResources.
 > Crunching Cruncher ic_launcher.png failed, see logs
 ```
@@ -24,9 +24,9 @@ Error:Execution failed for task :app:mergeDebugResources.
 
 **解决方法**：创建一个 `drawable-hdpi` 或 `drawable-xhdpi` 文件夹即可。
 
-## 2. 魅蓝 Note 无法连接 ADB（或其它 USB 连接问题）
+## 2. 魅蓝 Note 无法连接 ADB（或其他 USB 连接问题） {#2-魅蓝-note-无法连接-adb或其它-usb-连接问题}
 
-当所有常规条件都正常时，手机仍然无法连接电脑，可能需要添加 USB **Vendor ID**。
+当所有常规条件都正常时，手机仍然无法连接电脑，可能需要添加 USB 厂商 ID（Vendor ID）。
 
 **macOS 下的解决方法**：
 
@@ -42,7 +42,7 @@ Error:Execution failed for task :app:mergeDebugResources.
 
 ## 3. 应用签名冲突无法安装
 
-```
+```text
 Package com.example.app signatures do not match the previously installed version; ignoring!
 ```
 
@@ -55,5 +55,5 @@ adb uninstall com.example.app
 ```
 
 关键要点：
-- `adb -e` 指定模拟器设备，不带设备参数则会匹配唯一连接设备
+- `adb -e` 指定模拟器设备，不带设备参数则会匹配唯一已连接的设备
 - 应用在谷歌 Play 中的包名卸载需要用 `adb shell pm uninstall -k --user 0 <pkg>`（需 root）

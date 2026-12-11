@@ -15,7 +15,7 @@ While building a project, I discovered the `shrinkResources` attribute, which re
 
 ## Basic Configuration
 
-`shrinkResources` requires `minifyEnabled` to be true, because resource shrinking runs after ProGuard/R8 removes unused code:
+`shrinkResources` requires `minifyEnabled` to be `true` because resource shrinking runs after ProGuard/R8 removes unused code:
 
 ```gradle
 android {
@@ -87,7 +87,7 @@ The build system also skips resources referenced via URLs like `file:///android_
 
 ## Language and Density Configuration
 
-For apps that do not need multi-language support, use `resConfigs` to keep only specific languages or densities:
+For apps that do not need multilingual support, use `resConfigs` to keep only specific languages or densities:
 
 ```gradle
 android {
@@ -98,7 +98,7 @@ android {
 }
 ```
 
-You can also restrict to specific densities like `"nodpi"`, `"hdpi"`.
+You can also restrict to specific densities such as `"nodpi"` and `"hdpi"`.
 
 ## Summary
 

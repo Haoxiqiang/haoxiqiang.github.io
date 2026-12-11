@@ -9,9 +9,9 @@ ShowToc: true
 TocOpen: false
 ---
 
-The Palette library, part of Android Support Library (now migrated to AndroidX `palette`), extracts representative colors from a Bitmap. In Material Design, deriving UI colors from imagery is a common pattern, and Palette makes this straightforward.
+The Palette library, part of the Android Support Library (now migrated to AndroidX `palette`), extracts representative colors from a bitmap. In Material Design, deriving UI colors from imagery is a common pattern, and Palette makes this straightforward.
 
-![palette01](/images/palette01.png)
+![Example of color extraction with Palette](/images/palette01.png)
 
 <!--more-->
 
@@ -52,13 +52,13 @@ The synchronous `generate` method completes in tens of milliseconds. The async v
 
 `numColors` controls the number of colors extracted:
 
-> For landscapes, 12-16 colors suffice. For images dominated by faces, increase to 24-32 for better detail.
+> For landscapes, 12–16 colors suffice. For images dominated by faces, increase to 24–32 for better detail.
 
-Smaller values yield faster generation; larger values produce finer color granularity. Default is 16.
+Smaller values yield faster generation; larger values produce finer color granularity. The default is 16.
 
 ## Example
 
-The following example extracts colors from a Bitmap and applies them to the ActionBar and a set of views:
+The following example extracts colors from a bitmap and applies them to the ActionBar and a set of views:
 
 ```java
 Bitmap bitmap = BitmapFactory.decodeResource(

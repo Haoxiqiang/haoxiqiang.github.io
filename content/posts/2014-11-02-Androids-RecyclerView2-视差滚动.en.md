@@ -11,7 +11,7 @@ TocOpen: false
 
 Parallax scrolling is a common UI effect where different layers move at different speeds during scrolling, creating a sense of depth.
 
-![parallaxrecycler](/images/parallaxrecycler.gif)
+![Parallax effect on the header as the list scrolls](/images/parallaxrecycler.gif)
 
 <!--more-->
 
@@ -71,6 +71,6 @@ The current scroll progress can be computed as `startTop / mHeader.getHeight()`,
 
 ## References
 
-- [Source code AndroidRecyclerViewDemo](https://github.com/Haoxiqiang/AndroidRecyclerViewDemo)
+- [AndroidRecyclerViewDemo source code](https://github.com/Haoxiqiang/AndroidRecyclerViewDemo)
 - [android-parallax-recyclerview](https://github.com/kanytu/android-parallax-recyclerview)
 - [RecyclerView - Android Developers](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView)

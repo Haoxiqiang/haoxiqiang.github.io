@@ -9,7 +9,7 @@ ShowToc: true
 TocOpen: false
 ---
 
-When building a photo album feature similar to WeChat, I needed to read photos and videos with multi-folder switching — and it had to be faster than WeChat. After some research, the `MediaStore` approach proved most suitable. Since I hadn't used it much before, this post serves as a record.
+When building a photo album feature similar to WeChat, I needed to read photos and videos and let users switch between folders — and it had to be faster than WeChat. After some research, the `MediaStore` approach proved most suitable. Since I hadn't used it much before, this post serves as a record.
 
 ## The GROUP BY Hack in ContentResolver
 
@@ -32,7 +32,7 @@ The resulting SQL looks like:
 WHERE (1=1) AND (mime_type IS NOT NULL) GROUP BY (bucket_display_name) ORDER BY ...
 ```
 
-> **Warning:** This approach may break on Android 10 (API 29) and above. The system `MediaProvider` injects additional conditions such as `is_pending=0`, `is_trashed=0`, and `volume_name IN (...)`, which can incorrectly place the `GROUP BY` inside the WHERE clause. **As of Android 14+, this hack is confirmed broken.**
+> **Warning:** This approach may break on Android 10 (API 29) and above. The system `MediaProvider` injects additional conditions such as `is_pending=0`, `is_trashed=0`, and `volume_name IN (...)`, which can incorrectly place the `GROUP BY` inside the `WHERE` clause. **As of Android 14+, this hack is confirmed broken.**
 
 ## Modern Approach: Android 11+ Bundle Parameters
 
@@ -53,26 +53,26 @@ Cursor cursor = contentResolver.query(
 );
 ```
 
-Prefer `QUERY_ARG_GROUP_COLUMNS` (structured) over `QUERY_ARG_SQL_GROUP_BY` (raw SQL) for forward compatibility. The Provider indicates which arguments were honored via the Cursor's `EXTRA_HONORED_ARGS`.
+Prefer `QUERY_ARG_GROUP_COLUMNS` (structured) over `QUERY_ARG_SQL_GROUP_BY` (raw SQL) for forward compatibility. The provider reports which arguments it honored via the cursor’s `EXTRA_HONORED_ARGS`.
 
 ### Workaround for Android 10
 
 If you still need to support API 29, consider these alternatives:
 
-1. **Use `ContentResolver.query(uri, projection, selection, selectionArgs, sortOrder)`** with a subquery inline in the selection
+1. **Use `ContentResolver.query(uri, projection, selection, selectionArgs, sortOrder)`** with a subquery inline in `selection`
 2. **Client-side grouping** — fetch all results and group in memory
-3. **Custom ContentProvider** — take full control of the SQL query logic
+3. **Custom `ContentProvider`** — take full control of the SQL query logic
 
 ## Caveats
 
-- The traditional selection hack behaves inconsistently across OEMs and Android versions — test thoroughly.
-- If your `minSdkVersion` is 30+, prioritize the Bundle approach.
+- The traditional `selection` hack behaves inconsistently across OEMs and Android versions — test thoroughly.
+- If your `minSdkVersion` is 30+, prefer the `Bundle` approach.
 - When implementing a custom `ContentProvider`, use `SQLiteQueryBuilder.query()` directly — it natively supports `groupBy` and `having` parameters.
 
 ## References
 
 - [Android Developers: Access media files from shared storage](https://developer.android.com/training/data-storage/shared/media)
 - [Android Developers: ContentResolver](https://developer.android.com/reference/android/content/ContentResolver#query(android.net.Uri,%20java.lang.String[],%20android.os.Bundle,%20android.os.CancellationSignal))
-- [StackOverflow: How to query from MEDIA provider with "group by" option?](https://stackoverflow.com/questions/2965216/how-to-query-from-media-provider-with-group-by-option/23955822#23955822)
+- [Stack Overflow: How to query from MEDIA provider with "group by" option?](https://stackoverflow.com/questions/2965216/how-to-query-from-media-provider-with-group-by-option/23955822#23955822)
 - [Android Source: SQLiteQueryBuilder.java](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/java/android/database/sqlite/SQLiteQueryBuilder.java)
 - [Android Source: MediaProvider](https://android.googlesource.com/platform/packages/providers/MediaProvider/)

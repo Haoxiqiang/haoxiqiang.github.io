@@ -9,7 +9,7 @@ ShowToc: true
 TocOpen: false
 ---
 
-```
+```text
 android.support.v4.app.Fragment$InstantiationException: Unable to instantiate fragment
 make sure class name exists, is public, and has an empty constructor that is public
 ```
@@ -22,13 +22,13 @@ make sure class name exists, is public, and has an empty constructor that is pub
 
 Fragment 在系统恢复状态时需要通过反射重新创建实例。以下情况会导致反射失败：
 
-1. **Fragment 是非 static 的内部类** —— Java 内部类会持有对外部类的隐式引用，编译器生成带外部类参数的构造方法，导致没有空构造方法
+1. **Fragment 是非静态内部类** —— Java 内部类会持有对外部类的隐式引用，编译器生成带外部类参数的构造方法，导致没有空构造方法
 2. **通过构造方法传递参数** —— 系统恢复时只会调用无参构造器，自定义的有参构造不会被调用
-3. **没有声明 public 的空构造方法** —— 即使没有定义任何构造方法，也要确保编译器生成的默认构造是 `public` 的（包可见性在某些情况下不够）
+3. **没有声明 `public` 无参构造方法** —— 即使没有定义任何构造方法，也要确保编译器生成的默认构造是 `public` 的（包可见性在某些情况下不够）
 
 ## 复现场景
 
-最容易触发的方式是让 Activity 经历配置变化：旋转屏幕（`portrait <-> landscape`）、接打电话后切回应用等。在这些场景下系统会销毁并重建 Activity 及其关联的 Fragment，此时会对每个 Fragment 调用 `Fragment.instantiate()`，如果找不到 public 无参构造就会抛出 `InstantiationException`。
+最容易触发的方式是让 Activity 经历配置变化：旋转屏幕（`portrait <-> landscape`）、接打电话后切回应用等。在这些场景下系统会销毁并重建 Activity 及其关联的 Fragment，此时会对每个 Fragment 调用 `Fragment.instantiate()`，如果找不到 `public` 无参构造方法，就会抛出 `InstantiationException`。
 
 ## 解决方案
 
@@ -50,7 +50,7 @@ public static PageFragment newInstance(int currentResId) {
 }
 ```
 
-**关键原则**：永远通过 `setArguments(Bundle)` 传递 Fragment 初始化参数，不要使用自定义构造方法。Fragment 被系统重建时会自动恢复 `Arguments`。
+**关键原则**：永远通过 `setArguments(Bundle)` 传递 Fragment 初始化参数，不要使用自定义构造方法。Fragment 被系统重建时会自动恢复参数 `Bundle`。
 
 ## 为什么一定要写 public 空构造
 

@@ -11,7 +11,7 @@ TocOpen: false
 
 视差滚动（Parallax Scrolling）是一种常见的 UI 效果：滚动时不同层次的元素以不同速度移动，营造立体感。
 
-![parallaxrecycler](/images/parallaxrecycler.gif)
+![列表滚动时头部产生视差效果](/images/parallaxrecycler.gif)
 
 <!--more-->
 
@@ -45,7 +45,7 @@ RecyclerView.setOnScrollListener(new RecyclerView.OnScrollListener() {
 
 ### 2. 裁剪溢出部分
 
-由于 Header 虽然视觉上移动了，但实际占位没有变化，需要裁剪掉溢出的部分：
+Header 虽然视觉上移动了，但实际占位没有变化，因此需要裁剪掉溢出的部分：
 
 ```java
 @Override

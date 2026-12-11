@@ -19,14 +19,14 @@ Canvas supports combining multiple clip regions through `Region.Op`:
 
 | Enum Value | Description |
 |------------|-------------|
-| `DIFFERENCE`(0) | Final region is the part of region1 NOT in region2 |
-| `INTERSECT`(1) | Final region is the intersection of region1 and region2 |
-| `UNION`(2) | Final region is the union of region1 and region2 |
-| `XOR`(3) | Final region is the non-overlapping parts of region1 and region2 |
-| `REVERSE_DIFFERENCE`(4) | Final region is the part of region2 NOT in region1 |
-| `REPLACE`(5) | Final region is region2 |
+| `DIFFERENCE` (0) | The part of `region1` outside `region2` |
+| `INTERSECT` (1) | Final region is the intersection of region1 and region2 |
+| `UNION` (2) | Final region is the union of region1 and region2 |
+| `XOR` (3) | Final region is the non-overlapping parts of region1 and region2 |
+| `REVERSE_DIFFERENCE` (4) | The part of `region2` outside `region1` |
+| `REPLACE` (5) | Final region is region2 |
 
-![Canvas05](/images/android_canvas05.png)
+![Canvas clipping modes diagram](/images/android_canvas05.png)
 
 ## Complete Example
 
@@ -101,6 +101,6 @@ Using `canvas.save()` and `canvas.restore()` preserves and restores the Canvas s
 
 ## References
 
-- [roamer' blog - Canvas Clip](http://blog.csdn.net/lonelyroamer/article/details/8349601)
-- [Source code Blog02](https://github.com/Haoxiqiang/BlogCode/tree/master/Blog02)
+- [roamer's blog - Canvas Clip](http://blog.csdn.net/lonelyroamer/article/details/8349601)
+- [Blog02 source code](https://github.com/Haoxiqiang/BlogCode/tree/master/Blog02)
 - [Canvas - Android Developers](https://developer.android.com/reference/android/graphics/Canvas)

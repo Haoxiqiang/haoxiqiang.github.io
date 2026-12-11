@@ -11,7 +11,7 @@ TocOpen: false
 
 RecyclerView 是一个比 ListView 更灵活的滚动列表控件。官方文档指出，它能高效维护数量有限的滚动数据集合，当 View 需要与用户行为和网络数据交互时，推荐使用 RecyclerView。
 
-![RecyclerView01](/images/RecyclerView01.png)
+![RecyclerView 列表示例](/images/RecyclerView01.png)
 
 <!--more-->
 
@@ -46,7 +46,7 @@ RecyclerView 没有类似 ListView 的 `onItemClickListener`。原因是原来�
 
 更多讨论见：[Why doesn't RecyclerView have onItemClickListener()?](http://stackoverflow.com/questions/24885223/why-doesnt-recyclerview-have-onitemclicklistener)
 
-![RecyclerView02](/images/RecyclerView02.png)
+![RecyclerView 布局示例](/images/RecyclerView02.png)
 
 ## LayoutManager 详解
 
@@ -76,6 +76,7 @@ dataSet.addAll(Arrays.asList(LETTERS));
 ```
 
 `GridLayoutManager` 有两种构造方式：
+
 - `GridLayoutManager(Context context, int spanCount)` — 默认垂直布局，`spanCount` 控制列数
 - `GridLayoutManager(Context context, int spanCount, int orientation, boolean reverseLayout)` — 同 `LinearLayoutManager` 可指定方向
 

@@ -12,6 +12,7 @@ TocOpen: false
 前几天看到 [stormzhang 的腾讯面试题](http://stormzhang.com/android/other/2014/05/03/tencent-interview/)，拿来做一遍，记录下自己的解答思路。
 
 面试题涉及的主要领域：
+
 - Android 基础（进程、Activity、Handler）
 - 屏幕适配（dp、dpi、资源目录）
 - 多线程同步
@@ -21,20 +22,21 @@ TocOpen: false
 
 <!-- 以下是题干汇总 -->
 > 面试题清单：
+>
 > 1. 如何画出一个印章的图案
 > 2. 如何实现一个字体的描边与阴影效果
-> 3. 同一个应用程序的不同 Activity 可以运行在不同的进程中么？如果可以，举例说明
+> 3. 同一个应用程序的不同 Activity 可以运行在不同的进程中吗？如果可以，举例说明
 > 4. Java 中的线程同步有哪几种方式，举例说明
 > 5. 说说对 Handler、Looper 以及 HandlerThread 的理解
 > 6. dp、dip、dpi、px、sp 是什么意思以及它们的换算公式？layout-sw600dp、layout-h600dp 分别代表什么意思
 > 7. 写出 Activity 的几种启动方式，并简单说说自己的理解或者使用场景
 > 8. 如何设计一个文件的断点续传系统
-> 9. 一个关于 xml 的布局问题，大概意思就是如何让两个 TextView 在一个 RelativeLayout 水平居中显示
+> 9. 一个关于 XML 的布局问题，大概意思就是如何让两个 TextView 在一个 RelativeLayout 中水平居中显示
 > 10. 设计一个从网络请求数据、图片并加载到列表的系统，画出客户端架构并简单分析
 
 ---
 
-### 3. 同一个应用程序的不同 Activity 可以运行在不同的进程中吗？
+## 3. 同一个应用程序的不同 Activity 可以运行在不同的进程中吗？
 
 可以。一般情况下，同一个应用程序的 Activity 都运行在同一个进程中。但如果 Activity 配置了 `android:process` 属性，它就会运行在独立的进程中。
 
@@ -60,7 +62,7 @@ TocOpen: false
 
 ---
 
-### 6. dp、dip、dpi、px、sp 的含义与换算
+## 6. dp、dip、dpi、px、sp 的含义与换算
 
 | 单位 | 含义 | 说明 |
 |------|------|------|
@@ -68,7 +70,7 @@ TocOpen: false
 | in | 英寸 | 物理尺寸 |
 | mm | 毫米 | 物理尺寸 |
 | pt | 磅 | 1/72 英寸 |
-| dp / dip | 密度无关像素 | 160dpi 屏幕下 1dp = 1px |
+| dp / dip | 密度无关像素 | 160 dpi 屏幕下 1 dp = 1 px |
 | sp | 缩放无关像素 | 同 dp，但会跟随用户字体大小偏好缩放 |
 
 dp 与 px 的换算：
@@ -89,11 +91,11 @@ public static int px2dip(Context context, float pxValue) {
 
 建议：文本使用 sp，其他使用 dp。
 
-#### 资源目录的限制条件
+### 资源目录的限制条件
 
-- **sw<N>dp**（如 `layout-sw600dp`）：最小宽度（smallest width），取屏幕宽高中的较小值。不会随屏幕方向变化，固定不变。
-- **w<N>dp**（如 `layout-w600dp`）：当前屏幕宽度，随横竖屏切换变化。
-- **h<N>dp**（如 `layout-h600dp`）：当前屏幕高度，随横竖屏切换变化。官方文档建议尽量少用，因为纵向滚动导致高度变化频繁，不像宽度那样稳定。
+- `sw<N>dp`（如 `layout-sw600dp`）：最小宽度（smallest width），取屏幕宽高中的较小值。不会随屏幕方向变化，固定不变。
+- `w<N>dp`（如 `layout-w600dp`）：当前屏幕宽度，随横竖屏切换变化。
+- `h<N>dp`（如 `layout-h600dp`）：当前屏幕高度，随横竖屏切换变化。官方文档建议尽量少用，因为纵向滚动导致高度变化频繁，不像宽度那样稳定。
 
 ---
 

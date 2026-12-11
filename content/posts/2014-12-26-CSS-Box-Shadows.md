@@ -1,5 +1,5 @@
 ---
-title: "CSS Box Shadows 实用技巧"
+title: "CSS 阴影实用技巧"
 date: 2014-12-26 23:35:07
 slug: "CSS-Box-Shadows"
 author: "haoxiqiang"
@@ -18,13 +18,20 @@ TocOpen: false
 通过调整偏移量和扩散半径，可以控制阴影只出现在特定方向。
 
 <style>
-.block-level {
+.box-shadow-demo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+.box-shadow-demo .block-level {
     width: 8em;
     height: 8em;
     color: #fff;
-    margin: 0.5em 1em;
+    display: grid;
+    place-items: center;
+    padding: 0.5em;
     text-align: center;
-    padding: 2em;
     text-shadow: 0 -1px 1px rgba(0,0,0,0.5);
 }
 .drop-shadow {
@@ -44,11 +51,11 @@ TocOpen: false
 }
 </style>
 
-<div class="pure-g" >
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level drop-shadow top">Top</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level drop-shadow right">Right</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level drop-shadow bottom">Bottom</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level drop-shadow left">Left</div></div>
+<div class="box-shadow-demo">
+    <div class="block-level drop-shadow top">Top</div>
+    <div class="block-level drop-shadow right">Right</div>
+    <div class="block-level drop-shadow bottom">Bottom</div>
+    <div class="block-level drop-shadow left">Left</div>
 </div>
 
 ```css
@@ -90,11 +97,11 @@ div[class*="emphasize-"] {
 }
 </style>
 
-<div class="pure-g" >
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level emphasize-dark">Dark</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level emphasize-light">Light</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level emphasize-inset">Inset</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level emphasize-border">Border</div></div>
+<div class="box-shadow-demo">
+    <div class="block-level emphasize-dark">Dark</div>
+    <div class="block-level emphasize-light">Light</div>
+    <div class="block-level emphasize-inset">Inset</div>
+    <div class="block-level emphasize-border">Border</div>
 </div>
 
 ```css
@@ -112,9 +119,9 @@ div[class*="emphasize-"] {
 }
 ```
 
-- **Dark/Light**：通过模糊半径+扩散半径组合制造光晕
+- **Dark/Light**：通过模糊半径与扩散半径组合制造光晕
 - **Inset**：利用 `inset` 关键字实现内阴影，模拟内凹效果
-- **Border**：`spread-radius` 等于 7px、无模糊时，`inset` 阴影看起来像一个内边框
+- **Border**：`spread-radius` 等于 `7px` 且无模糊时，`inset` 阴影看起来像一个内边框
 
 ## 渐变叠加
 
@@ -135,21 +142,21 @@ div[class*="gradient"] {
 }
 .gradient-light-radial {
     background-image: radial-gradient(
-        center 0, circle farthest-corner,
+        circle farthest-corner at center top,
         rgba(255,255,255,0.4), rgba(255,255,255,0));
 }
 .gradient-dark-radial {
     background-image: radial-gradient(
-        center 0, circle farthest-corner,
+        circle farthest-corner at center top,
         rgba(0,0,0,0.15), rgba(0,0,0,0));
 }
 </style>
 
-<div class="pure-g" >
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level gradient-light-linear">Light Linear</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level gradient-dark-linear">Dark Linear</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level gradient-light-radial">Light Radial</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level gradient-dark-radial">Dark Radial</div></div>
+<div class="box-shadow-demo">
+    <div class="block-level gradient-light-linear">Light Linear</div>
+    <div class="block-level gradient-dark-linear">Dark Linear</div>
+    <div class="block-level gradient-light-radial">Light Radial</div>
+    <div class="block-level gradient-dark-radial">Dark Radial</div>
 </div>
 
 ```css
@@ -163,12 +170,12 @@ div[class*="gradient"] {
 }
 .gradient-light-radial {
     background-image: radial-gradient(
-        center 0, circle farthest-corner,
+        circle farthest-corner at center top,
         rgba(255,255,255,0.4), rgba(255,255,255,0));
 }
 .gradient-dark-radial {
     background-image: radial-gradient(
-        center 0, circle farthest-corner,
+        circle farthest-corner at center top,
         rgba(0,0,0,0.15), rgba(0,0,0,0));
 }
 ```
@@ -193,15 +200,15 @@ div[class*="rounded"] {
     border-radius: 50%;
 }
 .barrel-rounded {
-    border-radius: 20px/60px;
+    border-radius: 20px / 60px;
 }
 </style>
 
-<div class="pure-g" >
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level light-rounded">Light</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level heavy-rounded">Heavy</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level full-rounded">Full</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level barrel-rounded">Barrel</div></div>
+<div class="box-shadow-demo">
+    <div class="block-level light-rounded">Light</div>
+    <div class="block-level heavy-rounded">Heavy</div>
+    <div class="block-level full-rounded">Full</div>
+    <div class="block-level barrel-rounded">Barrel</div>
 </div>
 
 ```css
@@ -215,7 +222,7 @@ div[class*="rounded"] {
     border-radius: 50%;
 }
 .barrel-rounded {
-    border-radius: 20px/60px;
+    border-radius: 20px / 60px;
 }
 ```
 
@@ -244,9 +251,9 @@ div[class*="embossed"] {
 }
 </style>
 
-<div class="pure-g" >
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level embossed-light">Light</div></div>
-<div class="pure-u-sm-1-4 pure-u-1-2"><div class="block-level embossed-heavy">Heavy</div></div>
+<div class="box-shadow-demo">
+    <div class="block-level embossed-light">Light</div>
+    <div class="block-level embossed-heavy">Heavy</div>
 </div>
 
 ```css

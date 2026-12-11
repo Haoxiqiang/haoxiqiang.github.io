@@ -11,7 +11,7 @@ TocOpen: false
 
 A View renders its content by "drawing" — using a canvas (`Canvas`) and a paintbrush (`Paint`). The `Canvas` obtained through the `onDraw` method is directly composited onto the View.
 
-![Canvas01](/images/android_canvas01.png)
+![Illustration of drawing with Canvas and Paint](/images/android_canvas01.png)
 
 <!--more-->
 
@@ -32,11 +32,11 @@ Canvas provides transformation methods for translation, rotation, scaling, and m
 - `translate`
 - `skew`
 
-![Canvas02](/images/android_canvas02.png)
+![Canvas transformation illustration](/images/android_canvas02.png)
 
 ## Canvas Layers
 
-> The following content is adapted from [roamer' blog](http://blog.csdn.net/lonelyroamer/article/details/8264189)
+> The following content is adapted from [roamer's blog](http://blog.csdn.net/lonelyroamer/article/details/8264189)
 
 A Canvas can be thought of as a drawing board where all drawing operations (`drawBitmap`, `drawCircle`, etc.) take place. The canvas also defines properties like Matrix and color.
 
@@ -44,13 +44,13 @@ For complex rendering needs (e.g., multi-layer animations, map overlays), Canvas
 
 Layers are managed as a stack:
 
-![Canvas03](/images/android_canvas03.png)
+![Canvas layer stack diagram](/images/android_canvas03.png)
 
-> Adapted from [roamer' blog](http://blog.csdn.net/lonelyroamer/article/details/8264189)
+> Adapted from [roamer's blog](http://blog.csdn.net/lonelyroamer/article/details/8264189)
 
-Push a new Layer onto the stack with `saveLayer` or `savaLayerAlpha`; pop with `restore` or `restoreToCount`. While a Layer is on the stack, all `DrawXXX` calls affect it. When the Layer is popped, its content is composited onto the parent layer or the Canvas, optionally with a transparency value.
+Push a new layer onto the stack with `saveLayer` or `saveLayerAlpha`; pop with `restore` or `restoreToCount`. While a layer is on the stack, all `drawXXX` calls affect it. When the layer is popped, its content is composited onto the parent layer or the Canvas, optionally with a transparency value.
 
-![Canvas04](/images/android_canvas04.png)
+![Canvas layer compositing diagram](/images/android_canvas04.png)
 
 ## Complete Drawing Example
 
@@ -161,8 +161,8 @@ public class CanvasView extends View {
         rectF.set(180, 430, 300, 470);
         canvas.drawRoundRect(rectF, 20, 15, arcPaint);
 
-        // Bezier curve
-        canvas.drawText("Bezier Curve:", 10, 310, arcPaint);
+        // Bézier curve
+        canvas.drawText("Bézier Curve:", 10, 310, arcPaint);
         arcPaint.reset();
         arcPaint.setStyle(Paint.Style.STROKE);
         arcPaint.setColor(Color.GREEN);
@@ -185,8 +185,8 @@ public class CanvasView extends View {
 
 ## References
 
-- [roamer' blog - Canvas Guide](http://blog.csdn.net/lonelyroamer/article/details/8264189)
-- [Source code Canvas(1)](https://github.com/Haoxiqiang/BlogCode/tree/master/Blog02)
+- [roamer's blog - Canvas Guide](http://blog.csdn.net/lonelyroamer/article/details/8264189)
+- [Canvas (Part 1) source code](https://github.com/Haoxiqiang/BlogCode/tree/master/Blog02)
 - [Canvas - Android Developers](https://developer.android.com/reference/android/graphics/Canvas)
 - [Paint - Android Developers](https://developer.android.com/reference/android/graphics/Paint)
 - [Create a custom drawing - Android Developers](https://developer.android.com/develop/ui/views/layout/custom-views/custom-drawing)

@@ -17,11 +17,11 @@ Gson 是 Google 开发的 Java 库，用于将 Java 对象序列化为 JSON 表�
 
 ## 性能和可伸缩性
 
-以下数据来自桌面系统（dual opteron, 8GB RAM, 64-bit Ubuntu），可通过 `PerformanceTest` 复现：
+以下数据来自桌面系统（双 Opteron 处理器、8 GB 内存、64 位 Ubuntu），可通过 `PerformanceTest` 复现：
 
-- **strings**：超过 25MB 的字符串反序列化没有问题
-- **Large collections**：序列化 140 万对象的集合，反序列化 87000 对象的集合
-- Gson 1.4 将数组的反序列化限制从 80KB 提升到了 11MB
+- **字符串**：超过 25 MB 的字符串反序列化没有问题
+- **大型集合**：序列化包含 140 万个对象的集合，反序列化包含 8.7 万个对象的集合
+- Gson 1.4 将数组的反序列化限制从 80 KB 提升到 11 MB
 
 ## 基础用法
 
@@ -96,10 +96,10 @@ public class A {
 }
 ```
 
-Gson 无法反序列化 `{"b":"abc"}` 因为 class B 是内部类。两种解决方案：
+Gson 无法反序列化 `{"b":"abc"}`，因为 `B` 是内部类。两种解决方案：
 
-1. 将 B 定义为 `static class B`
-2. 自定义 InstanceCreator：
+1. 将 `B` 定义为 `static class B`
+2. 自定义 `InstanceCreator`：
 
 ```java
 // 可行但不推荐
@@ -188,11 +188,11 @@ collection.add(new Event("GREETINGS", "guest"));
 
 序列化很简单，但反序列化需要额外操作。三种方法：
 
-1. **推荐**：使用 Gson 的解析 API（JsonParser）逐个解析元素
+1. **推荐**：使用 Gson 的解析 API（`JsonParser`）逐个解析元素
 2. 为 `Collection.class` 注册类型适配器
 3. 使用 `Collection<MyCollectionMemberType>` 并注册适配器
 
-使用 JsonParser 的示例：
+使用 `JsonParser` 的示例：
 
 ```java
 Gson gson = new Gson();
@@ -212,7 +212,7 @@ Gson 内置了以下类型的序列化/反序列化：
 
 ### Joda-Time 支持
 
-**DateTime**：
+**`DateTime`**：
 
 ```java
 private static class DateTimeTypeConverter
@@ -236,7 +236,7 @@ private static class DateTimeTypeConverter
 }
 ```
 
-**Instant**：
+**`Instant`**：
 
 ```java
 private static class InstantTypeConverter
@@ -292,7 +292,7 @@ private class DateTimeDeserializer implements JsonDeserializer<DateTime> {
 
 ### 泛型类型的统一处理
 
-如果有一个 `Id<T>` 类，不同泛型参数的序列化方式相同，可以注册一个处理器统一处理所有 Id 类型：
+如果有一个 `Id<T>` 类，不同泛型参数的序列化方式相同，可以注册一个处理器统一处理所有 `Id` 类型：
 
 ```java
 // Gson 支持注册单一处理器处理所有同 raw type 的泛型，
@@ -301,7 +301,7 @@ private class DateTimeDeserializer implements JsonDeserializer<DateTime> {
 
 ## 实例构造器（Instance Creator）
 
-反序列化时，Gson 需要创建对象实例。如果类没有无参构造方法，就需要提供 InstanceCreator。
+反序列化时，Gson 需要创建对象实例。如果类没有无参构造方法，就需要提供 `InstanceCreator`。
 
 ```java
 private class MoneyInstanceCreator implements InstanceCreator<Money> {
@@ -356,7 +356,7 @@ String jsonOutput = gson.toJson(someObject);
 
 ## NULL 对象处理
 
-默认情况下，Gson 忽略 null 字段。如需序列化 null 值：
+默认情况下，Gson 忽略 `null` 字段。如需序列化 `null` 值：
 
 ```java
 Gson gson = new GsonBuilder().serializeNulls().create();
@@ -403,7 +403,7 @@ System.out.println(jsonOutput);
 
 ### Java Modifier 排除
 
-默认排除 `transient` 和 `static` 字段。如需只排除 static：
+默认排除 `transient` 和 `static` 字段。如需只排除 `static`：
 
 ```java
 Gson gson = new GsonBuilder()
@@ -487,5 +487,5 @@ System.out.println(jsonRepresentation);
 
 - [Gson GitHub 仓库](https://github.com/google/gson)
 - [Gson 官方用户指南](https://github.com/google/gson/blob/master/UserGuide.md)
-- [Gson API 文档 (Javadoc)](https://www.javadoc.io/doc/com.google.code.gson/gson)
+- [Gson API 文档（Javadoc）](https://www.javadoc.io/doc/com.google.code.gson/gson)
 - [Joda-Time](http://www.joda.org/joda-time/)

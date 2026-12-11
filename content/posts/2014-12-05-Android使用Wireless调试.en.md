@@ -9,7 +9,7 @@ ShowToc: true
 TocOpen: false
 ---
 
-Ever since getting a Nexus device, I never wanted to plug in a USB cable again. Android supports ADB debugging over WiFi, making cable-free development a reality.
+Ever since getting a Nexus device, I haven’t wanted to plug in a USB cable again. Android supports ADB debugging over Wi-Fi, making cable-free development a reality.
 
 <!--more-->
 
@@ -41,7 +41,7 @@ restarting in TCP mode port: 5555
 Find your phone's IP address (`Settings > About phone > Status > IP address`), then connect wirelessly:
 
 ```bash
-# Connect to the device over WiFi
+# Connect to the device over Wi-Fi
 $ adb connect your_ip
 connected to #.#.#.#:5555
 
@@ -90,4 +90,4 @@ This method uses TLS-encrypted communication, offering better security than the 
 - [Run apps on a hardware device | Android Developers](https://developer.android.com/studio/run/device.html)
 - [Android Debug Bridge (adb) | Android Developers](https://developer.android.com/tools/adb)
 - [ADB over Wi-Fi and Ethernet | ChromeOS Developers](https://chromeos.dev/en/android-environment/adb-over-wifi-and-ethernet)
-- [ADB Wifi Architecture | AOSP](https://android.googlesource.com/platform/packages/modules/adb/+/main/docs/dev/adb_wifi.md)
+- [ADB Wi-Fi Architecture | AOSP](https://android.googlesource.com/platform/packages/modules/adb/+/main/docs/dev/adb_wifi.md)

@@ -1,5 +1,5 @@
 ---
-title: "Android EBUSY Exception"
+title: "Android 文件操作中的 EBUSY 错误"
 date: 2014-12-22 15:35:07
 slug: "Android-EBUSY-Exception"
 author: "haoxiqiang"
@@ -11,7 +11,7 @@ TocOpen: false
 
 最近写一个图片上传功能时，在某些手机上遇到了运行时异常：
 
-```java
+```text
 java.io.FileNotFoundException: /mnt/sdcard/Android/data/com.xxxxxx.android/files/xxxx
     open failed: EBUSY (Device or resource busy)
     at libcore.io.IoBridge.open(IoBridge.java:406)
@@ -27,7 +27,7 @@ java.io.FileNotFoundException: /mnt/sdcard/Android/data/com.xxxxxx.android/files
 
 ## 原因分析
 
-这个 EBUSY 错误与 Android 文件系统（特别是 FAT32）的行为有关。常见场景：删除文件后立即重新创建同名文件，此时文件虽然已被删除，但文件系统的 dentry cache 或文件锁尚未释放，导致新文件创建失败。
+这个 `EBUSY` 错误与 Android 文件系统（特别是 FAT32）的行为有关。常见场景：删除文件后立即重新创建同名文件，此时文件虽然已被删除，但文件系统的 dentry cache 或文件锁尚未释放，导致新文件创建失败。
 
 ## 解决方案
 
@@ -44,7 +44,7 @@ to.delete();
 
 ## 补充说明
 
-EBUSY 通常出现在以下场景：
+`EBUSY` 通常出现在以下场景：
 
 - 多个进程引用了同一个文件
 - 文件已被删除，但引用未被释放
@@ -52,4 +52,4 @@ EBUSY 通常出现在以下场景：
 
 ## 参考
 
-- [StackOverflow: open failed EBUSY](http://stackoverflow.com/questions/11539657/open-failed-ebusy-device-or-resource-busy)
+- [Stack Overflow: open failed EBUSY](http://stackoverflow.com/questions/11539657/open-failed-ebusy-device-or-resource-busy)

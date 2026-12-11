@@ -11,7 +11,7 @@ TocOpen: false
 
 While working on an image upload feature, I encountered a runtime exception on certain devices:
 
-```java
+```text
 java.io.FileNotFoundException: /mnt/sdcard/Android/data/com.xxxxxx.android/files/xxxx
     open failed: EBUSY (Device or resource busy)
     at libcore.io.IoBridge.open(IoBridge.java:406)
@@ -27,7 +27,7 @@ java.io.FileNotFoundException: /mnt/sdcard/Android/data/com.xxxxxx.android/files
 
 ## Root Cause
 
-The EBUSY error is related to Android's filesystem behavior, particularly on FAT32 volumes. A common scenario: you delete a file and immediately try to create a new file with the same name. Even though the file has been removed, the filesystem's dentry cache or file lock hasn't been released yet, causing the new file creation to fail.
+The `EBUSY` error is related to Android's filesystem behavior, particularly on FAT32 volumes. A common scenario: you delete a file and immediately try to create a new file with the same name. Even though the file has been removed, the filesystem's dentry cache or file lock hasn't been released yet, causing the new file creation to fail.
 
 ## Solution
 
@@ -44,7 +44,7 @@ Why this works: `renameTo()` changes the file's name reference in the filesystem
 
 ## Additional Notes
 
-EBUSY typically occurs in these scenarios:
+`EBUSY` typically occurs in these scenarios:
 
 - Multiple processes referencing the same file
 - A file is deleted but its reference is not released
@@ -52,4 +52,4 @@ EBUSY typically occurs in these scenarios:
 
 ## References
 
-- [StackOverflow: open failed EBUSY](http://stackoverflow.com/questions/11539657/open-failed-ebusy-device-or-resource-busy)
+- [Stack Overflow: open failed EBUSY](http://stackoverflow.com/questions/11539657/open-failed-ebusy-device-or-resource-busy)

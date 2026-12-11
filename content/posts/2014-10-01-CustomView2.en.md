@@ -9,9 +9,9 @@ ShowToc: true
 TocOpen: false
 ---
 
-<!--more-->
-
 When a `ViewGroup` measures its child views, it specifies a measurement mode through `MeasureSpec`. Understanding these three modes is fundamental to custom View layout.
+
+<!--more-->
 
 ## Measurement Modes
 
@@ -19,7 +19,7 @@ When a `ViewGroup` measures its child views, it specifies a measurement mode thr
 |------|-------------|---------|
 | `EXACTLY` | Precise value | Child View width/height is a specific value or `match_parent` |
 | `AT_MOST` | Maximum bound | Child View width/height is `wrap_content` |
-| `UNSPECIFIED` | No constraint | Common in `AdapterView`, `ScrollView` child height |
+| `UNSPECIFIED` | No constraint | Common when measuring child heights in `AdapterView` and `ScrollView` |
 
 ### EXACTLY
 
@@ -35,6 +35,6 @@ No constraints at all. The parent imposes no size restrictions, and the child ca
 
 ## References
 
-- [Source code BlogCode01](https://github.com/Haoxiqiang/BlogCode)
+- [BlogCode01 source code](https://github.com/Haoxiqiang/BlogCode)
 - [Creating Custom Views - Android Developers](https://developer.android.com/training/custom-views/index.html)
 - [View.MeasureSpec - Android Developers](https://developer.android.com/reference/android/view/View.MeasureSpec)

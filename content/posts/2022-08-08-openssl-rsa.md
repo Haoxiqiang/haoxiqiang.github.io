@@ -60,12 +60,12 @@ unsigned char *encode_by_rsa(const char *public_key, unsigned const char *input)
 | 填充方式 | 规范 | 特点 |
 |----------|------|------|
 | **PKCS#1 v1.5** | RFC 2313 | 传统填充，历史最久，但存在 Bleichenbacher 填充预言攻击 |
-| **OAEP** | PKCS#1 v2.0 (RFC 2437) / v2.1 (RFC 3447) | 最优非对称加密填充，推荐用于新应用，引入随机性 |
+| **OAEP** | PKCS#1 v2.0（RFC 2437） / v2.1（RFC 3447） | 最优非对称加密填充，推荐用于新应用，引入随机性 |
 | **PSS** | PKCS#1 v2.1 | 用于签名，也是概率性的 |
 
 OAEP（Optimal Asymmetric Encryption Padding）通过在数据前添加随机掩码，确保了加密结果每次不同。这正是代码中 `RSA_PKCS1_OAEP_PADDING` 的表现。
 
-## Python Sample
+## Python 示例 {#python-sample}
 
 ```python
 import base64

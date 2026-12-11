@@ -15,7 +15,7 @@ TocOpen: false
 
 ## Why Property Animation?
 
-The legacy View Animation system (android.view.animation.Animation) had a fundamental flaw: it only changed where a View was drawn, not its actual properties. For example, if you animated a Button to move to the right side of the screen, clicking the original position would still trigger the button — because the View's clickable region never moved. Property animation solves this by directly modifying the actual property values (like `x`, `y`, `alpha`) of the target object.
+The legacy View Animation system (`android.view.animation.Animation`) had a fundamental flaw: it only changed where a View was drawn, not its actual properties. For example, if you animated a Button to move to the right side of the screen, clicking the original position would still trigger the button — because the View's clickable region never moved. Property animation solves this by directly modifying the actual property values (such as `x`, `y`, and `alpha`) of the target object.
 
 ## Core APIs
 
@@ -23,7 +23,7 @@ The core classes reside in the `android.animation` package:
 
 ### ObjectAnimator
 
-The most commonly used class. It directly animates a named property of a target object:
+This commonly used class directly animates a named property of a target object:
 
 ```java
 ObjectAnimator anim = ObjectAnimator.ofFloat(foo, "alpha", 0f, 1f);
@@ -68,7 +68,7 @@ set.start();
 | RepeatCount | Number of times to repeat | 0 (no repeat) |
 | RepeatMode | `RESTART` or `REVERSE` | RESTART |
 | StartDelay | Delay before animation starts | 0 |
-| FrameRefreshDelay | Frame refresh interval (rarely changed) | 10ms |
+| FrameRefreshDelay | Frame refresh interval (rarely changed) | 10 ms |
 
 > Note: The actual frame rate depends not only on the configured delay but also on system performance and resource usage.
 

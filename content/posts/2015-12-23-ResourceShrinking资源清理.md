@@ -83,7 +83,7 @@ Skipped unused resource res/anim/abc_slide_in_bottom.xml: 400 bytes
     tools:discard="@layout/unused2" />
 ```
 
-另外，构建系统也会跳过看起来像被引用的资源 URL，例如 `file:///android_res/drawable/ic_plus.png` 这类形式。
+另外，构建系统也会跳过看起来像被引用的资源 URL，例如 `file:///android_res/drawable/ic_plus.png`。
 
 ## 按需配置语言和密度
 
@@ -102,7 +102,7 @@ android {
 
 ## 总结
 
-建议尝试启用 `shrinkResources`，即使应用本身比较"干净"、效果不明显，日志信息也能帮你了解项目中哪些资源被使用、哪些可能被误删。
+建议尝试启用 `shrinkResources`，即使应用本身比较「干净」、效果不明显，日志信息也能帮你了解项目中哪些资源被使用、哪些可能被误删。
 
 ## 参考
 
